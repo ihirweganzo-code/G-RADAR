@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register — GRADAR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/admin.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg viewBox="0 0 32 32" fill="none" width="36" height="36">
+        <path d="M16 2 29 9v14L16 30 3 23V9z" fill="#150f20" stroke="#4defff" stroke-width="2" />
+        <path d="M16 2v14m0 0L3 9m13 7 13-7M16 16v14" stroke="#ff3ea5" stroke-width="1.5" />
+      </svg>
+      <h1>GRADAR</h1>
+      <p>Create your account</p>
+    </div>
+    <% if (error) { %>
+      <div class="flash flash-error"><%= error %></div>
+    <% } %>
+    <form method="POST" action="/user/register" class="login-form">
+      <label>
+        <span>Username</span>
+        <input type="text" name="username" required autofocus autocomplete="username" minlength="3" maxlength="30" placeholder="e.g. player_one">
+      </label>
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com">
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+      </label>
+      <label>
+        <span>Confirm Password</span>
+        <input type="password" name="confirm_password" required autocomplete="new-password">
+      </label>
+      <button type="submit" class="btn btn-primary">Create Account</button>
+    </form>
+    <div class="login-footer">
+      <p>Already have an account? <a href="/user/login">Sign in</a></p>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Level Up Weekly — GRADAR</title>
+    <meta name="description" content="GRADAR Level Up Weekly newsletter — your weekly gaming loadout with drops, games, tips, and patch notes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0d1512;
+            --bg-raised: #121d19;
+            --bg-card: #16221d;
+            --line: #26362f;
+            --text: #edece3;
+            --text-dim: #9fb0a8;
+            --amber: #f2a93b;
+            --cyan: #5eead4;
+            --coral: #ff5d5d;
+            --add: #7fd88a;
+            --rem: #ff8080;
+            --display: 'Chakra Petch', sans-serif;
+            --body: 'Inter', sans-serif;
+            --mono: 'IBM Plex Mono', monospace;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            margin: 0;
+            background:
+                radial-gradient(ellipse 900px 500px at 15% -10%, rgba(242, 169, 59, 0.10), transparent 60%),
+                radial-gradient(ellipse 700px 500px at 100% 0%, rgba(94, 234, 212, 0.08), transparent 55%),
+                var(--bg);
+            color: var(--text);
+            font-family: var(--body);
+            line-height: 1.55;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img, svg { display: block; max-width: 100%; }
+        a { color: inherit; }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        .nl-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: rgba(13, 21, 18, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--line);
+            padding: 0 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 52px;
+        }
+
+        .nl-header .brand {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--amber);
+            text-decoration: none;
+        }
+
+        .nl-header nav {
+            display: flex;
+            gap: 20px;
+            font-size: 0.82rem;
+        }
+
+        .nl-header nav a {
+            color: var(--text-dim);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nl-header nav a:hover { color: var(--text); }
+
+        .ticker {
+            position: sticky;
+            top: 52px;
+            z-index: 49;
+            background: #090f0c;
+            border-bottom: 1px solid var(--line);
+            overflow: hidden;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+        }
+
+        .ticker-label {
+            flex: 0 0 auto;
+            background: var(--amber);
+            color: #0d1512;
+            font-family: var(--mono);
+            font-weight: 600;
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            padding: 0.45rem 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            z-index: 2;
+        }
+
+        .ticker-label .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #0d1512;
+            animation: pulse 1.4s infinite ease-in-out;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1 } 50% { opacity: 0.25 } }
+
+        .ticker-track-wrap { overflow: hidden; flex: 1; }
+
+        .ticker-track {
+            display: inline-flex;
+            gap: 2.5rem;
+            padding-left: 2.5rem;
+            animation: scroll-left 32s linear infinite;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--text-dim);
+        }
+
+        .ticker-track span { color: var(--cyan); margin-right: 0.5rem; }
+
+        @keyframes scroll-left {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .wrap {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section { padding: 3.2rem 0; }
+
+        .eyebrow {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-dim);
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .eyebrow::before {
+            content: "";
+            width: 18px;
+            height: 2px;
+            background: var(--amber);
+        }
+
+        h2.section-title {
+            font-family: var(--display);
+            font-weight: 600;
+            font-size: clamp(1.6rem, 3vw, 2.1rem);
+            margin: 0 0 1.8rem 0;
+        }
+
+        .masthead {
+            padding: 3rem 0 2.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .masthead-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.6rem;
+        }
+
+        .issue-tag {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            border: 1px solid var(--line);
+            padding: 0.35rem 0.7rem;
+            border-radius: 3px;
+        }
+
+        .issue-tag b { color: var(--amber); }
+
+        .masthead h1 {
+            font-family: var(--display);
+            font-weight: 700;
+            font-size: clamp(2.6rem, 7vw, 5rem);
+            line-height: 0.95;
+            margin: 0 0 1rem 0;
+        }
+
+        .masthead h1 .accent { color: var(--amber); }
+
+        .masthead .deck {
+            font-size: 1.05rem;
+            color: var(--text-dim);
+            max-width: 46ch;
+            margin: 0 0 1.6rem 0;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--text-dim);
+        }
+
+        .hero-stats b {
+            color: var(--text);
+            font-family: var(--body);
+            font-weight: 700;
+            display: block;
+            font-size: 1.1rem;
+        }
+
+        .chip {
+            display: inline-block;
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+            padding: 0.22rem 0.55rem;
+            border-radius: 3px;
+            text-transform: uppercase;
+        }
+
+        .chip.release { background: rgba(94, 234, 212, 0.12); color: var(--cyan); }
+        .chip.rumor { background: rgba(242, 169, 59, 0.14); color: var(--amber); }
+        .chip.esports { background: rgba(255, 93, 93, 0.12); color: var(--coral); }
+        .chip.hardware { background: rgba(159, 176, 168, 0.15); color: var(--text-dim); }
+        .chip.crossover { background: rgba(94, 234, 212, 0.12); color: var(--cyan); }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.1rem;
+        }
+
+        .news-card {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 1.2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            transition: border-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .news-card:hover { border-color: var(--amber); transform: translateY(-2px); }
+        .news-card h3 { font-family: var(--display); font-weight: 600; font-size: 1.05rem; margin: 0; line-height: 1.3; }
+        .news-card p { margin: 0; color: var(--text-dim); font-size: 0.9rem; }
+        .news-card .src { font-family: var(--mono); font-size: 0.7rem; color: var(--text-dim); opacity: 0.7; margin-top: auto; }
+        .news-card.feature { grid-column: span 2; }
+        .news-card.feature h3 { font-size: 1.35rem; }
+
+        .games-scroll {
+            display: flex;
+            gap: 1.1rem;
+            overflow-x: auto;
+            padding-bottom: 0.8rem;
+            scroll-snap-type: x mandatory;
+        }
+
+        .games-scroll::-webkit-scrollbar { height: 6px; }
+        .games-scroll::-webkit-scrollbar-thumb { background: var(--line); border-radius: 3px; }
+
+        .game-card {
+            flex: 0 0 270px;
+            scroll-snap-align: start;
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-card .art {
+            height: 120px;
+            background: linear-gradient(135deg, var(--gc1, #22332c), var(--gc2, #0d1512));
+            position: relative;
+            display: flex;
+            align-items: flex-end;
+            padding: 0.8rem;
+        }
+
+        .game-card .art .genre {
+            font-family: var(--mono);
+            font-size: 0.65rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 0.2rem 0.5rem;
+            border-radius: 3px;
+            color: var(--text);
+        }
+
+        .game-card .body { padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; flex: 1; }
+        .game-card h3 { font-family: var(--display); font-size: 1.05rem; margin: 0; }
+        .game-card p { margin: 0; font-size: 0.85rem; color: var(--text-dim); flex: 1; }
+        .game-card .studio { font-family: var(--mono); font-size: 0.7rem; color: var(--cyan); }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .tip-card {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--amber);
+            border-radius: 0 6px 6px 0;
+            padding: 1.1rem 1.2rem;
+        }
+
+        .tip-card .game-name {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--amber);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tip-card .game-name::before { content: "▲ BUFF:"; color: var(--add); }
+        .tip-card h4 { font-family: var(--display); font-weight: 600; font-size: 1rem; margin: 0 0 0.35rem 0; }
+        .tip-card p { margin: 0; font-size: 0.88rem; color: var(--text-dim); }
+
+        .terminal {
+            background: #0a100d;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .terminal-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.65rem 1rem;
+            background: var(--bg-raised);
+            border-bottom: 1px solid var(--line);
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        .terminal-bar .dots { display: flex; gap: 5px; margin-right: 0.4rem; }
+        .terminal-bar .dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); display: block; }
+
+        .terminal-body {
+            padding: 1.3rem 1.5rem 1.6rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.1rem;
+        }
+
+        .patch-block .patch-head {
+            color: var(--cyan);
+            font-weight: 600;
+            margin-bottom: 0.35rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .patch-block .patch-head .status { font-size: 0.68rem; padding: 0.1rem 0.4rem; border-radius: 3px; letter-spacing: 0.04em; }
+        .status.live { background: rgba(94, 234, 212, 0.15); color: var(--cyan); }
+        .status.rumored { background: rgba(242, 169, 59, 0.15); color: var(--amber); }
+
+        .patch-line { margin: 0.15rem 0; color: var(--text-dim); }
+        .patch-line.add { color: var(--add); }
+        .patch-line.add::before { content: "+ "; }
+        .patch-line.rem { color: var(--rem); }
+        .patch-line.rem::before { content: "- "; }
+        .patch-line.note { color: var(--text-dim); }
+        .patch-line.note::before { content: "~ "; color: var(--amber); }
+
+        .cursor { display: inline-block; width: 7px; height: 1em; background: var(--cyan); vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        footer { border-top: 1px solid var(--line); padding: 2.6rem 0 3rem; margin-top: 1rem; }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+        }
+
+        .footer-brand { font-family: var(--display); font-weight: 600; font-size: 1.1rem; }
+        .footer-brand span { color: var(--amber); }
+        .footer-sub { font-family: var(--mono); font-size: 0.78rem; color: var(--text-dim); }
+
+        .signup { display: flex; gap: 0.5rem; }
+
+        .signup input {
+            background: var(--bg-card);
+            border: 1px solid var(--line);
+            border-radius: 4px;
+            padding: 0.6rem 0.8rem;
+            color: var(--text);
+            font-family: var(--body);
+            font-size: 0.85rem;
+            width: 210px;
+        }
+
+        .signup input:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+
+        .signup button {
+            background: var(--amber);
+            color: #0d1512;
+            border: none;
+            border-radius: 4px;
+            padding: 0.6rem 1rem;
+            font-family: var(--body);
+            font-weight: 700;
+            font-size: 0.85rem;
+            cursor: pointer;
+        }
+
+        .signup button:focus-visible,
+        a:focus-visible,
+        .news-card:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+        .subscribe-msg {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--cyan);
+            margin: 0.5rem 0 0;
+        }
+
+        .subscribe-msg.error { color: var(--coral); }
+
+        @media (max-width: 860px) {
+            .news-grid { grid-template-columns: 1fr 1fr; }
+            .news-card.feature { grid-column: span 2; }
+            .tips-grid { grid-template-columns: 1fr; }
+            .nl-header nav { gap: 12px; }
+        }
+
+        @media (max-width: 600px) {
+            .news-grid { grid-template-columns: 1fr; }
+            .news-card.feature { grid-column: span 1; }
+            .footer-inner { flex-direction: column; align-items: flex-start; }
+            .nl-header { padding: 0 1rem; }
+            .nl-header nav a:nth-child(3) { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="nl-header">
+        <a class="brand" href="/">GRADAR</a>
+        <nav>
+            <a href="/">Home</a>
+            <a href="/#releases">Releases</a>
+            <a href="/#news">News</a>
+        </nav>
+    </div>
+
+    <div class="ticker">
+        <div class="ticker-label"><span class="dot"></span>BREAKING</div>
+        <div class="ticker-track-wrap">
+            <div class="ticker-track" id="tickerTrack"></div>
+        </div>
+    </div>
+
+    <div class="wrap">
+        <header class="masthead">
+            <div class="masthead-top">
+                <div class="issue-tag" id="nlIssueTag">ISSUE <b>#34</b> · WEEK OF AUG 18–22, 2026</div>
+                <div class="issue-tag" id="nlReadTime">6 MIN READ</div>
+            </div>
+            <h1>LEVEL UP<br><span class="accent">WEEKLY</span></h1>
+            <p class="deck">Your weekly loadout: the drops worth knowing, the games worth starting, and the plays worth practicing.</p>
+            <div class="hero-stats">
+                <div><b id="nlNewsCount">6</b>headlines</div>
+                <div><b id="nlGamesCount">4</b>games to try</div>
+                <div><b id="nlTipsCount">5</b>pro tips</div>
+                <div><b id="nlUpdatesCount">4</b>patch logs</div>
+            </div>
+        </header>
+
+        <!-- LATEST NEWS -->
+        <section id="news">
+            <div class="eyebrow">This week in gaming</div>
+            <h2 class="section-title">Latest News</h2>
+            <div class="news-grid" id="nlNewsGrid">
+            </div>
+        </section>
+
+        <!-- NEW GAMES TO TRY -->
+        <section id="games">
+            <div class="eyebrow">Fresh loadouts</div>
+            <h2 class="section-title">New Games To Try</h2>
+            <div class="games-scroll" id="nlGamesScroll">
+            </div>
+        </section>
+
+        <!-- PRO TIPS -->
+        <section id="tips">
+            <div class="eyebrow">Patch notes: you</div>
+            <h2 class="section-title">Pro Tips To Level Up Your Play</h2>
+            <div class="tips-grid" id="nlTipsGrid">
+            </div>
+        </section>
+
+        <!-- UPDATES / PATCH NOTES -->
+        <section id="updates">
+            <div class="eyebrow">The changelog</div>
+            <h2 class="section-title">This Week's Updates</h2>
+            <div class="terminal">
+                <div class="terminal-bar">
+                    <div class="dots"><i></i><i></i><i></i></div>
+                    update_log — week_34.log
+                </div>
+                <div class="terminal-body" id="nlUpdates">
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-inner">
+                <div>
+                    <div class="footer-brand">LEVEL UP <span>WEEKLY</span></div>
+                    <div class="footer-sub">Delivered every Friday. No spam, just spawns.</div>
+                </div>
+                <form class="signup" id="nlSignupForm">
+                    <label for="nl-email" class="sr-only" style="position:absolute;left:-9999px;">Email address</label>
+                    <input id="nl-email" type="email" placeholder="you@example.com" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+            <p class="subscribe-msg" id="nlSignupMsg"></p>
+        </footer>
+    </div>
+
+    <script>
+        (async function() {
+            function escapeHtml(str) {
+                const div = document.createElement('div');
+                div.textContent = str;
+                return div.innerHTML;
+            }
+
+            // Load ticker
+            try {
+                const res = await fetch('/api/ticker');
+                if (res.ok) {
+                    const items = await res.json();
+                    if (items.length) {
+                        const html = items.map(i => '<span>▸</span>' + escapeHtml(i.text)).join('&nbsp;&nbsp;&nbsp;&nbsp;');
+                        document.getElementById('tickerTrack').innerHTML = html + '&nbsp;&nbsp;&nbsp;&nbsp;' + html;
+                    }
+                }
+            } catch(e) {}
+
+            // Load newsletter content
+            try {
+                const res = await fetch('/api/newsletters/latest');
+                if (!res.ok) return;
+                const nl = await res.json();
+
+                // Stats
+                document.getElementById('nlNewsCount').textContent = nl.news ? nl.news.length : 0;
+                document.getElementById('nlGamesCount').textContent = nl.games ? nl.games.length : 0;
+                document.getElementById('nlTipsCount').textContent = nl.tips ? nl.tips.length : 0;
+                document.getElementById('nlUpdatesCount').textContent = nl.updates ? nl.updates.length : 0;
+
+                // Dynamic issue info
+                if (nl.issue_number) {
+                    let issueText = 'ISSUE <b>#' + nl.issue_number + '</b>';
+                    if (nl.week) {
+                        issueText += ' · ' + nl.week;
+                    } else if (nl.created_at) {
+                        const d = new Date(nl.created_at);
+                        const months = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+                        const day = d.getDate();
+                        const fri = new Date(d);
+                        fri.setDate(fri.getDate() + Math.max(0, 4 - fri.getDay()));
+                        const mon = new Date(fri);
+                        mon.setDate(mon.getDate() - 4);
+                        const wk = months[mon.getMonth()] + ' ' + mon.getDate() + '–' + fri.getDate() + ', ' + fri.getFullYear();
+                        issueText += ' · WEEK OF ' + wk;
+                    }
+                    document.getElementById('nlIssueTag').innerHTML = issueText;
+                }
+                if (nl.title) {
+                    document.title = nl.title + ' — Issue #' + (nl.issue_number || '?');
+                }
+                if (nl.deck) {
+                    document.querySelector('.deck').textContent = nl.deck;
+                }
+                if (nl.read_time) {
+                    document.getElementById('nlReadTime').textContent = nl.read_time + ' read';
+                }
+
+                // News
+                if (nl.news && nl.news.length) {
+                    document.getElementById('nlNewsGrid').innerHTML = nl.news.map((n, i) => {
+                        const cls = n.is_feature ? 'news-card feature' : 'news-card';
+                        const chipCls = (n.category || '').toLowerCase().replace(/\s*·.*/, '');
+                        return '<div class="' + cls + '" tabindex="0">' +
+                            '<span class="chip ' + chipCls + '">' + escapeHtml(n.category || '') + '</span>' +
+                            '<h3>' + escapeHtml(n.title) + '</h3>' +
+                            '<p>' + escapeHtml(n.description || '') + '</p>' +
+                            '<div class="src">Source: ' + escapeHtml(n.source || '') + '</div>' +
+                            '</div>';
+                    }).join('');
+                }
+
+                // Games
+                if (nl.games && nl.games.length) {
+                    document.getElementById('nlGamesScroll').innerHTML = nl.games.map(g => {
+                        const colors = (g.art_colors || '#22332c,#0d1512').split(',');
+                        return '<div class="game-card">' +
+                            '<div class="art" style="--gc1:' + (colors[0] || '#22332c') + '; --gc2:' + (colors[1] || '#0d1512') + ';"><span class="genre">' + escapeHtml(g.genre || '') + '</span></div>' +
+                            '<div class="body">' +
+                            '<div class="studio">' + escapeHtml(g.studio || '') + '</div>' +
+                            '<h3>' + escapeHtml(g.title) + '</h3>' +
+                            '<p>' + escapeHtml(g.description || '') + '</p>' +
+                            '</div></div>';
+                    }).join('');
+                }
+
+                // Tips
+                if (nl.tips && nl.tips.length) {
+                    document.getElementById('nlTipsGrid').innerHTML = nl.tips.map(t =>
+                        '<div class="tip-card">' +
+                        '<div class="game-name">' + escapeHtml(t.game_name) + '</div>' +
+                        '<h4>' + escapeHtml(t.title) + '</h4>' +
+                        '<p>' + escapeHtml(t.description || '') + '</p>' +
+                        '</div>'
+                    ).join('');
+                }
+
+                // Updates
+                if (nl.updates && nl.updates.length) {
+                    document.getElementById('nlUpdates').innerHTML = nl.updates.map(u => {
+                        const lines = (u.lines || '').split('\n').map(line => {
+                            const trimmed = line.trim();
+                            if (!trimmed) return '';
+                            if (trimmed.startsWith('+')) return '<div class="patch-line add">' + escapeHtml(trimmed.substring(1).trim()) + '</div>';
+                            if (trimmed.startsWith('-')) return '<div class="patch-line rem">' + escapeHtml(trimmed.substring(1).trim()) + '</div>';
+                            if (trimmed.startsWith('~')) return '<div class="patch-line note">' + escapeHtml(trimmed.substring(1).trim()) + '</div>';
+                            return '<div class="patch-line">' + escapeHtml(trimmed) + '</div>';
+                        }).join('');
+                        return '<div class="patch-block">' +
+                            '<div class="patch-head">' + escapeHtml(u.title) + ' <span class="status ' + (u.status || 'live') + '">' + escapeHtml((u.status || 'live').toUpperCase()) + '</span></div>' +
+                            lines + '</div>';
+                    }).join('') +
+                    '<div class="patch-line" style="margin-top:0.2rem;">root@levelup:~$ <span class="cursor"></span></div>';
+                }
+            } catch(e) {
+                console.error('Failed to load newsletter:', e);
+            }
+
+            // Signup form
+            const signupForm = document.getElementById('nlSignupForm');
+            const msg = document.getElementById('nlSignupMsg');
+            if (signupForm) {
+                signupForm.addEventListener('submit', async function(e) {
+                    e.preventDefault();
+                    const emailInput = document.getElementById('nl-email');
+                    const email = emailInput.value.trim();
+                    const btn = signupForm.querySelector('button');
+                    btn.textContent = '...';
+                    btn.disabled = true;
+
+                    try {
+                        const res = await fetch('/subscribe', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ email: email })
+                        });
+                        const data = await res.json();
+                        if (res.ok) {
+                            msg.className = 'subscribe-msg';
+                            msg.textContent = 'Subscribed! See you Friday.';
+                            signupForm.style.display = 'none';
+                        } else {
+                            msg.className = 'subscribe-msg error';
+                            msg.textContent = data.error || 'Something went wrong.';
+                            btn.textContent = 'Subscribe';
+                            btn.disabled = false;
+                        }
+                    } catch(err) {
+                        msg.className = 'subscribe-msg error';
+                        msg.textContent = 'Network error. Try again.';
+                        btn.textContent = 'Subscribe';
+                        btn.disabled = false;
+                    }
+                });
+            }
+        })();
+    </script>
+
+</body>
+
+</html>

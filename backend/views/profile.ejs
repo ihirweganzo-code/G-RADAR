@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — GRADAR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/admin.css">
+  <style>
+    .profile-layout {
+      max-width: 520px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+    }
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .profile-avatar {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--cyan), var(--magenta));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1rem;
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--bg);
+    }
+    .profile-header h1 {
+      font-family: var(--mono);
+      font-size: 1.4rem;
+      margin: 0 0 0.3rem;
+    }
+    .profile-header p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin: 0;
+    }
+    .profile-nav {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .profile-nav a {
+      flex: 1;
+      text-align: center;
+      padding: 0.6rem;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text-muted);
+      text-decoration: none;
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+    .profile-nav a:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      text-decoration: none;
+    }
+    .section-title {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin: 1.5rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  </style>
+</head>
+<body class="login-body">
+  <div class="profile-layout">
+    <% if (!user) { %>
+      <div class="profile-header">
+        <h1>Session expired</h1>
+        <p>Your account could not be found.</p>
+      </div>
+      <div style="text-align:center; margin-top:1.5rem;">
+        <a href="/user/login" style="color:var(--cyan); font-family:var(--mono);">Sign in again</a>
+      </div>
+    <% } else { %>
+    <div class="profile-header">
+      <div class="profile-avatar"><%= user.username.charAt(0).toUpperCase() %></div>
+      <h1><%= user.username %></h1>
+      <p><%= user.email %></p>
+    </div>
+
+    <% if (locals.flash) { %>
+      <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+    <% } %>
+    <% if (locals.error) { %>
+      <div class="flash flash-error"><%= error %></div>
+    <% } %>
+
+    <div class="profile-nav">
+      <a href="/">Home</a>
+      <a href="/newsletter">Newsletter</a>
+      <a href="/user/logout">Sign Out</a>
+    </div>
+
+    <div class="section-title">Account Details</div>
+
+    <form method="POST" action="/user/profile" class="form-card">
+      <label>
+        <span>Email</span>
+        <input type="email" name="email" value="<%= user.email %>" required>
+      </label>
+      <button type="submit" class="btn btn-primary">Update Email</button>
+    </form>
+
+    <div class="section-title">Change Password</div>
+
+    <form method="POST" action="/user/profile" class="form-card">
+      <label>
+        <span>Current Password</span>
+        <input type="password" name="current_password" autocomplete="current-password">
+      </label>
+      <label>
+        <span>New Password</span>
+        <input type="password" name="new_password" minlength="6" autocomplete="new-password" required>
+      </label>
+      <label>
+        <span>Confirm New Password</span>
+        <input type="password" name="confirm_password" autocomplete="new-password" required>
+      </label>
+      <button type="submit" class="btn btn-primary">Update Password</button>
+    </form>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="/" style="color:var(--cyan); font-family:var(--mono); font-size:0.85rem; text-decoration:none;">Back to GRADAR</a>
+    </div>
+    <% } %>
+  </div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<%- include('partials/header', { active: 'tips' }) %>
+
+<div class="page-header">
+  <h1>Pro Tips</h1>
+</div>
+
+<div class="form-card" style="max-width:600px; margin-bottom:2rem">
+  <form method="POST" action="/admin/tips">
+    <div class="form-row">
+      <label>
+        <span>Game Name</span>
+        <input type="text" name="game_name" required placeholder="e.g. Valorant">
+      </label>
+      <label>
+        <span>Tip Title</span>
+        <input type="text" name="title" required placeholder="e.g. Stop peeking head-on">
+      </label>
+    </div>
+    <label>
+      <span>Description</span>
+      <textarea name="description" rows="3" required></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary btn-sm">Add Tip</button>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Game</th>
+        <th>Title</th>
+        <th>Description</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% tips.forEach(t => { %>
+        <tr>
+          <td><span class="badge"><%= t.game_name %></span></td>
+          <td><strong><%= t.title %></strong></td>
+          <td style="max-width:400px"><%= t.description %></td>
+          <td class="actions">
+            <form method="POST" action="/admin/tips/<%= t.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this tip?')">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

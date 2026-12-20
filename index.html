@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GRADAR — Game Release Radar</title>
+    <meta name="description"
+        content="GRADAR tracks upcoming game releases with live countdowns, breaking gaming news, and a weekly digest.">
+    <meta property="og:title" content="GRADAR — Game Release Radar">
+    <meta property="og:description" content="Every launch. On your radar. Live countdowns, news, and release intel — zero noise.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body id="top">
+    <div class="scanlines" aria-hidden="true"></div>
+
+    <!-- ================= Header ================= -->
+    <div class="site-header">
+        <div class="wrap header-inner">
+            <a class="logo" href="#top">
+                <svg class="logo-cube" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 2 29 9v14L16 30 3 23V9z" fill="#150f20" stroke="#4defff" stroke-width="2" />
+                    <path d="M16 2v14m0 0L3 9m13 7 13-7M16 16v14" stroke="#ff3ea5" stroke-width="1.5" />
+                </svg>
+                GRADAR
+            </a>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="main-nav" id="mainNav" aria-label="Primary">
+                <a href="#releases">Releases</a>
+                <a href="#news">News</a>
+                <a href="/newsletter">Newsletter</a>
+                <a class="nav-cta" href="#signup">Get Alerts</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- ================= Ticker ================= -->
+    <div class="ticker" aria-hidden="true">
+        <div class="ticker-track" id="tickerTrack">
+            <span>GTA VI LOCKED FOR NOV 19 — VICE CITY AWAITS</span><span class="dot">●</span>
+            <span>FORTNITE × SOUTH PARK LIVE IN THE ITEM SHOP</span><span class="dot">●</span>
+            <span>NEW XBOX CONTROLLERS REPORTEDLY IN TESTING</span><span class="dot">●</span>
+            <span>ESPORTS WORLD CUP CLOSES IN PARIS — $75M PURSE</span><span class="dot">●</span>
+            <span>BLACK FLAG REMAKE RUMORS RESURFACE</span><span class="dot">●</span>
+            <span>THE DUSKBLOODS: SWITCH 2 EXCLUSIVE FROM FROMSOFTWARE</span><span class="dot">●</span>
+        </div>
+    </div>
+
+    <!-- ================= Hero ================= -->
+    <header class="hero wrap">
+        <div class="hero-copy">
+            <p class="eyebrow">// signal acquired</p>
+            <h1>Every launch.<br><span class="hero-accent">On your radar.</span></h1>
+            <p class="hero-sub">GRADAR sweeps the industry daily so you never eat a surprise delay again. Countdowns,
+                news, and release intel — zero noise.</p>
+            <div class="hero-actions">
+                <a href="#releases" class="btn btn-3d btn-primary">Browse Releases</a>
+                <a href="#news" class="btn btn-3d btn-ghost">Latest News</a>
+            </div>
+            <div class="hero-stats">
+                <div><strong id="statGames">120+</strong><span>games tracked</span></div>
+                <div><strong id="statPlatforms">14</strong><span>platforms covered</span></div>
+                <div><strong>FRI</strong><span>weekly digest</span></div>
+            </div>
+        </div>
+        <div class="hero-stage" aria-hidden="true">
+            <div class="cart-float cart-float--1">
+                <svg viewBox="0 0 64 64">
+                    <path d="M21 22h22c9 0 16 7 17 16l1 7c.4 4-4 6.6-7 4.3L46 43H18l-8 6.3c-3 2.3-7.4-.3-7-4.3l1-7c1-9 8-16 17-16z"
+                        fill="#4defff" />
+                    <rect x="16" y="30" width="12" height="4" rx="2" fill="#0b0714" />
+                    <circle cx="41" cy="29" r="2.5" fill="#0b0714" />
+                    <circle cx="47" cy="34" r="2.5" fill="#0b0714" />
+                </svg>
+            </div>
+            <div class="cart-float cart-float--2">
+                <svg viewBox="0 0 64 64">
+                    <rect x="12" y="8" width="40" height="48" rx="4" fill="#ffc145" />
+                    <rect x="19" y="15" width="26" height="16" rx="2" fill="#150f20" />
+                    <rect x="19" y="40" width="26" height="9" rx="2" fill="#150f20" opacity=".5" />
+                </svg>
+            </div>
+            <div class="cart-float cart-float--3">
+                <svg viewBox="0 0 64 64">
+                    <circle cx="32" cy="32" r="26" fill="#ff3ea5" />
+                    <circle cx="32" cy="32" r="26" fill="none" stroke="#ffffff" opacity=".2" stroke-width="2" />
+                    <circle cx="32" cy="32" r="9" fill="#150f20" />
+                    <circle cx="32" cy="32" r="3.5" fill="#f3effa" opacity=".8" />
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= Releases ================= -->
+    <section id="releases" class="releases wrap">
+        <div class="section-head">
+            <p class="eyebrow">// incoming transmissions</p>
+            <h2>New Releases On The Scope</h2>
+            <p class="section-sub">Launch windows verified weekly. Grab a cartridge to inspect it.</p>
+        </div>
+
+        <div class="shelf" id="gamesShelf">
+            <div class="loading-placeholder">Loading releases...</div>
+        </div>
+    </section>
+
+    <!-- ================= News ================= -->
+    <section id="news" class="news wrap">
+        <div class="section-head">
+            <p class="eyebrow">// intercepted chatter</p>
+            <h2>Latest From The Grid</h2>
+            <p class="section-sub">The stories that actually move release dates.</p>
+        </div>
+
+        <div class="news-grid" id="newsGrid">
+            <div class="loading-placeholder">Loading news...</div>
+        </div>
+    </section>
+
+    <!-- ================= Signup ================= -->
+    <section id="signup" class="signup wrap">
+        <div class="signup-panel">
+            <div class="signup-copy">
+                <p class="eyebrow">// join the network</p>
+                <h2>Never miss a drop.</h2>
+                <p>One email every Friday: new release alerts, countdown changes, and the stories that matter.</p>
+            </div>
+            <form class="signup-form" id="signupForm">
+                <label class="input-3d">
+                    <input type="email" name="email" placeholder="you@example.com" required
+                        aria-label="Email address">
+                </label>
+                <button class="btn btn-3d btn-primary" type="submit">Notify Me</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ================= Footer ================= -->
+    <footer class="site-footer">
+        <div class="wrap footer-inner">
+            <a class="logo logo--small" href="#top">
+                <svg class="logo-cube" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path d="M16 2 29 9v14L16 30 3 23V9z" fill="#150f20" stroke="#4defff" stroke-width="2" />
+                    <path d="M16 2v14m0 0L3 9m13 7 13-7M16 16v14" stroke="#ff3ea5" stroke-width="1.5" />
+                </svg>
+                GRADAR
+            </a>
+            <p>Sweeping the industry weekly so you never eat a surprise delay again.</p>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="#releases">Releases</a>
+                <a href="#news">News</a>
+                <a href="/newsletter">Latest Issue</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+
+</html>

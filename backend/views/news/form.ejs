@@ -1,0 +1,47 @@
+<%- include('../partials/header', { active: 'news' }) %>
+
+<div class="page-header">
+  <h1><%= article ? 'Edit Article' : 'New Article' %></h1>
+  <a href="/admin/news" class="btn btn-sm">Back to News</a>
+</div>
+
+<form method="POST" action="<%= article ? '/admin/news/' + article.id : '/admin/news' %>" class="form-card">
+  <label>
+    <span>Title *</span>
+    <input type="text" name="title" value="<%= article ? article.title : '' %>" required>
+  </label>
+
+  <label>
+    <span>Description</span>
+    <textarea name="description" rows="4"><%= article ? article.description : '' %></textarea>
+  </label>
+
+  <div class="form-row">
+    <label>
+      <span>Category</span>
+      <input type="text" name="category" value="<%= article ? article.category : '' %>" placeholder="e.g. Release · Rockstar">
+    </label>
+    <label>
+      <span>Source</span>
+      <input type="text" name="source" value="<%= article ? article.source : '' %>" placeholder="e.g. ROCKSTAR GAMES">
+    </label>
+  </div>
+
+  <div class="form-row">
+    <label>
+      <span>Date Display</span>
+      <input type="text" name="source_date" value="<%= article ? article.source_date : '' %>" placeholder="e.g. AUG 21">
+    </label>
+    <label>
+      <span>Feature Article</span>
+      <select name="is_feature">
+        <option value="0" <%= article && !article.is_feature ? 'selected' : '' %>>No</option>
+        <option value="1" <%= article && article.is_feature ? 'selected' : '' %>>Yes</option>
+      </select>
+    </label>
+  </div>
+
+  <button type="submit" class="btn btn-primary"><%= article ? 'Update Article' : 'Create Article' %></button>
+</form>
+
+<%- include('../partials/footer') %>

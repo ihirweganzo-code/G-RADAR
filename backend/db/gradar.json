@@ -1,0 +1,499 @@
+{
+  "admins": [
+    {
+      "id": "d4bf80c1-a256-46ec-8e83-5119deea3a77",
+      "created_at": "2026-08-25T12:19:58.171Z",
+      "username": "admin",
+      "password": "$2a$10$hIvP6iBfqjIWCc0rPJifF.RFksIB5d5lPe9Lxp.AHuR5oZ/zffxgO"
+    }
+  ],
+  "games": [
+    {
+      "id": "ef116be9-7cc7-42ce-9787-05ac15ef0dee",
+      "created_at": "2026-08-25T12:19:58.178Z",
+      "title": "Grand Theft Auto VI",
+      "description": "Rockstar returns to Vice City with Jason Duval and Lucia Caminos in a two-protagonist crime saga. The holiday event of the year.",
+      "genre": "Open World · Action",
+      "platforms": "PS5 · XSX",
+      "release_date": "2026-11-19",
+      "icon_svg": "<path d=\"M10 44 8 20l12 10 12-16 12 16 12-10-2 24z\" fill=\"#ffc145\" /><rect x=\"10\" y=\"48\" width=\"44\" height=\"6\" rx=\"2\" fill=\"#ffc145\" opacity=\".65\" />",
+      "featured": 1
+    },
+    {
+      "id": "e9cf716d-0b1b-406e-b188-685a7b54141e",
+      "created_at": "2026-08-25T12:19:58.183Z",
+      "title": "Marvel's Wolverine",
+      "description": "Insomniac goes brutal: melee-first combat and a much grittier tone than their Spider-Man outings, built for PS5.",
+      "genre": "Action Adventure",
+      "platforms": "PS5",
+      "release_date": "2026-10-16",
+      "icon_svg": "<g stroke=\"#ff3ea5\" stroke-width=\"6\" stroke-linecap=\"round\"><path d=\"M14 52 50 12\" /><path d=\"M26 54 56 22\" /><path d=\"M8 44 40 8\" /></g>",
+      "featured": 1
+    },
+    {
+      "id": "09c8b995-d63f-4197-b0dc-14352d5555d0",
+      "created_at": "2026-08-25T12:19:58.189Z",
+      "title": "The Duskbloods",
+      "description": "FromSoftware's Switch 2 exclusive. Still mostly under wraps — reason enough to keep it locked on your radar.",
+      "genre": "Action RPG · Exclusive",
+      "platforms": "SWITCH 2",
+      "release_date": "2026-12-04",
+      "icon_svg": "<circle cx=\"30\" cy=\"34\" r=\"22\" fill=\"#ff3ea5\" /><circle cx=\"42\" cy=\"26\" r=\"17\" fill=\"#1c1430\" />",
+      "featured": 0
+    },
+    {
+      "id": "c5701314-692d-4fd3-b95d-66e79e72fe92",
+      "created_at": "2026-08-25T12:19:58.191Z",
+      "title": "Control Resonant",
+      "description": "Remedy re-enters the Oldest House. Details are thin, but any return to the Control universe is worth watching closely.",
+      "genre": "Action Adventure",
+      "platforms": "PC · PS5 · XSX",
+      "release_date": "2026-12-08",
+      "icon_svg": "<path d=\"M32 8 58 54H6z\" fill=\"none\" stroke=\"#4defff\" stroke-width=\"4\" stroke-linejoin=\"round\" /><circle cx=\"32\" cy=\"38\" r=\"6\" fill=\"#4defff\" />",
+      "featured": 0
+    },
+    {
+      "id": "2f6c37b8-9198-4d55-8570-058972c5497f",
+      "created_at": "2026-08-25T12:19:58.195Z",
+      "title": "Fable",
+      "description": "Playground Games finally opens the gates of Albion. Playground's open-world craft meets long-running British humor.",
+      "genre": "Open World RPG",
+      "platforms": "XSX · PC",
+      "release_date": "2026-10-28",
+      "icon_svg": "<g transform=\"rotate(45 32 32)\"><rect x=\"28\" y=\"4\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#4defff\" /><rect x=\"18\" y=\"38\" width=\"28\" height=\"6\" rx=\"3\" fill=\"#ffc145\" /><rect x=\"28\" y=\"44\" width=\"8\" height=\"14\" rx=\"3\" fill=\"#9c8fb8\" /></g>",
+      "featured": 0
+    },
+    {
+      "id": "29b37036-1260-4fc0-801b-f079106f2c5f",
+      "created_at": "2026-08-25T12:19:58.201Z",
+      "title": "007 First Light",
+      "description": "IO Interactive's origin story of a young Bond. Hitman's systemic stealth meets cinematic espionage set pieces.",
+      "genre": "Spy Action",
+      "platforms": "MULTI",
+      "release_date": "2027-03-27",
+      "icon_svg": "<circle cx=\"32\" cy=\"32\" r=\"18\" fill=\"none\" stroke=\"#ffc145\" stroke-width=\"5\" /><g stroke=\"#ffc145\" stroke-width=\"5\" stroke-linecap=\"round\"><path d=\"M32 6v10\" /><path d=\"M32 48v10\" /><path d=\"M6 32h10\" /><path d=\"M48 32h10\" /></g><circle cx=\"32\" cy=\"32\" r=\"4\" fill=\"#ffc145\" />",
+      "featured": 0
+    }
+  ],
+  "news": [
+    {
+      "id": "d3f15f35-ba12-4307-b8d6-5871f459abe6",
+      "created_at": "2026-08-25T12:19:58.205Z",
+      "title": "GTA VI still locked in for November 19 — Vice City awaits",
+      "description": "After last year's delay, the window is holding. Expect the reimagined Miami to dominate the holiday conversation — and every other studio to get out of its way.",
+      "category": "Release · Rockstar",
+      "source": "ROCKSTAR GAMES",
+      "source_date": "AUG 21",
+      "is_feature": 1
+    },
+    {
+      "id": "98756911-90fb-44ba-b1eb-5a1de0edfabb",
+      "created_at": "2026-08-25T12:19:58.208Z",
+      "title": "Fortnite links up with South Park",
+      "description": "Cartman, Kenny, Stan, Kyle, and Butters hit the Item Shop alongside Quints, a new five-player LTM.",
+      "category": "Crossover · Fortnite",
+      "source": "EPIC GAMES",
+      "source_date": "AUG 20",
+      "is_feature": 0
+    },
+    {
+      "id": "0c400896-663b-4e92-9c86-65ce958b3087",
+      "created_at": "2026-08-25T12:19:58.210Z",
+      "title": "New Xbox controllers reportedly incoming",
+      "description": "A next-gen Wireless Controller is said to be in testing, with an Elite Series 3 revision possibly behind it.",
+      "category": "Hardware · Xbox",
+      "source": "WINDOWS CENTRAL",
+      "source_date": "AUG 19",
+      "is_feature": 0
+    },
+    {
+      "id": "10f1a9ae-a253-4ece-a6e7-1b9767c0dec3",
+      "created_at": "2026-08-25T12:19:58.214Z",
+      "title": "A new Wolfenstein may be brewing at MachineGames",
+      "description": "Multiple reports point to a next entry in development. Nothing official yet — a lead worth watching.",
+      "category": "Rumor · Bethesda",
+      "source": "INDUSTRY REPORTS",
+      "source_date": "AUG 18",
+      "is_feature": 0
+    },
+    {
+      "id": "9ea217fd-58df-45a4-9ff7-14c4aef20b65",
+      "created_at": "2026-08-25T12:19:58.217Z",
+      "title": "Esports World Cup 2026 wraps in Paris",
+      "description": "25 events across 24 titles and a record $75M purse — the third edition closed out August 23.",
+      "category": "Esports · EWC",
+      "source": "EWC FOUNDATION",
+      "source_date": "AUG 23",
+      "is_feature": 0
+    },
+    {
+      "id": "b9e17a2f-f58e-4f43-8cfa-af201724c688",
+      "created_at": "2026-08-25T12:19:58.220Z",
+      "title": "Black Flag remake talk resurfaces",
+      "description": "A leaked domain registration fuels \"Resynced\" speculation. Ubisoft hasn't confirmed anything.",
+      "category": "Rumor · Ubisoft",
+      "source": "DOMAIN LEAK",
+      "source_date": "AUG 17",
+      "is_feature": 0
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "c8397396-f8ff-4a7e-a0d6-31a1bf42c4e7",
+      "created_at": "2026-08-25T12:44:01.047Z",
+      "email": "test@example.com",
+      "is_active": true
+    },
+    {
+      "id": "9b222510-e2db-49de-83e0-71da221b05a9",
+      "created_at": "2026-08-25T13:09:15.430Z",
+      "email": "mugishacelemi@gmail.com",
+      "is_active": true
+    }
+  ],
+  "newsletters": [
+    {
+      "id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "created_at": "2026-08-25T12:19:58.271Z",
+      "issue_number": 34,
+      "title": "LEVEL UP WEEKLY",
+      "deck": "Your weekly loadout: the drops worth knowing, the games worth starting, and the plays worth practicing.",
+      "read_time": "6 min"
+    }
+  ],
+  "ticker_items": [
+    {
+      "id": "02ed637c-6e5e-4e06-88fc-0b60d6972443",
+      "created_at": "2026-08-25T12:19:58.224Z",
+      "text": "GTA VI LOCKED FOR NOV 19 — VICE CITY AWAITS",
+      "is_active": true,
+      "sort_order": 0
+    },
+    {
+      "id": "b3a639d7-1cd3-4b80-8224-9d0ec9664a1c",
+      "created_at": "2026-08-25T12:19:58.227Z",
+      "text": "FORTNITE × SOUTH PARK LIVE IN THE ITEM SHOP",
+      "is_active": true,
+      "sort_order": 1
+    },
+    {
+      "id": "5f0e9407-65ea-49bf-908c-be0edb018dbc",
+      "created_at": "2026-08-25T12:19:58.235Z",
+      "text": "NEW XBOX CONTROLLERS REPORTEDLY IN TESTING",
+      "is_active": true,
+      "sort_order": 2
+    },
+    {
+      "id": "ab826635-183f-40c1-b55c-5551ec61a5cf",
+      "created_at": "2026-08-25T12:19:58.239Z",
+      "text": "ESPORTS WORLD CUP CLOSES IN PARIS — $75M PURSE",
+      "is_active": true,
+      "sort_order": 3
+    },
+    {
+      "id": "e1c2a5ab-333c-4d38-a845-68d8f0547932",
+      "created_at": "2026-08-25T12:19:58.245Z",
+      "text": "BLACK FLAG REMAKE RUMORS RESURFACE",
+      "is_active": true,
+      "sort_order": 4
+    },
+    {
+      "id": "cc22ea41-2055-4b03-8bd4-724f1c9cd6a0",
+      "created_at": "2026-08-25T12:19:58.248Z",
+      "text": "THE DUSKBLOODS: SWITCH 2 EXCLUSIVE FROM FROMSOFTWARE",
+      "is_active": true,
+      "sort_order": 5
+    }
+  ],
+  "pro_tips": [
+    {
+      "id": "5f057d29-ed41-4c91-9a28-51f85eab890f",
+      "created_at": "2026-08-25T12:19:58.253Z",
+      "game_name": "Valorant",
+      "title": "Stop peeking head-on",
+      "description": "Use off-angles and pre-fire common sightlines instead of walking straight into them.",
+      "sort_order": 0
+    },
+    {
+      "id": "f22cefcc-cdb8-42b9-b791-680cf534c81f",
+      "created_at": "2026-08-25T12:19:58.259Z",
+      "game_name": "Fortnite",
+      "title": "Drill edits before you queue ranked",
+      "description": "Build fights are won in Creative, not in your ranked lobby.",
+      "sort_order": 1
+    },
+    {
+      "id": "92db8262-cfab-437e-b9de-69fb9f80ec52",
+      "created_at": "2026-08-25T12:19:58.263Z",
+      "game_name": "League of Legends",
+      "title": "Buy the ward before you need it",
+      "description": "Vision before objectives spawn, not after.",
+      "sort_order": 2
+    },
+    {
+      "id": "1e86a832-938b-43ca-8e7f-044ddc3beebf",
+      "created_at": "2026-08-25T12:19:58.266Z",
+      "game_name": "GTA Online",
+      "title": "Run your sell missions in a private lobby",
+      "description": "Griefers can't touch a solo or invite-only session.",
+      "sort_order": 3
+    },
+    {
+      "id": "8e3ee030-c702-4165-9c8b-90151ce3fece",
+      "created_at": "2026-08-25T12:19:58.269Z",
+      "game_name": "Marvel Rivals",
+      "title": "Coordinate ultimates, don't hoard them",
+      "description": "A team-up ultimate combo wins fights that solo ultimates can't.",
+      "sort_order": 4
+    }
+  ],
+  "newsletter_news": [
+    {
+      "id": "6c121570-40cf-4955-8398-fdd616959c47",
+      "created_at": "2026-08-25T12:19:58.276Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "GTA VI still locked in for November 19, Vice City awaits",
+      "description": "Rockstar's two-protagonist crime saga follows Jason Duval and Lucia Caminos through a reimagined Miami. After last year's delay, the window is holding.",
+      "category": "Release",
+      "source": "industry release tracking",
+      "is_feature": 1,
+      "sort_order": 0
+    },
+    {
+      "id": "68ab4d3c-d251-4a69-bc5a-854ed8c10bac",
+      "created_at": "2026-08-25T12:19:58.279Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "Fortnite links up with South Park",
+      "description": "Cartman, Kenny, Stan, Kyle, and Butters land in the Item Shop.",
+      "category": "Crossover",
+      "source": "Fortnite item shop rotation",
+      "is_feature": 0,
+      "sort_order": 1
+    },
+    {
+      "id": "d23a99f3-ada7-405c-8382-0a45800395b2",
+      "created_at": "2026-08-25T12:19:58.284Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "New Xbox controllers reportedly incoming",
+      "description": "A fresh report points to next-gen Xbox Wireless Controllers this year.",
+      "category": "Hardware",
+      "source": "Windows Central reporting",
+      "is_feature": 0,
+      "sort_order": 2
+    },
+    {
+      "id": "e8294651-0edd-4882-80b2-9bb05eba92c1",
+      "created_at": "2026-08-25T12:19:58.290Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "A new Wolfenstein may be brewing at MachineGames",
+      "description": "Multiple reports suggest the developer is working on a next entry.",
+      "category": "Rumor",
+      "source": "multiple industry reports",
+      "is_feature": 0,
+      "sort_order": 3
+    },
+    {
+      "id": "b0410eaf-bec0-4c5a-be19-062f3ce00420",
+      "created_at": "2026-08-25T12:19:58.298Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "Esports World Cup 2026 wraps in Paris",
+      "description": "The third edition ran July 6 through August 23, spanning 25 events across 24 titles.",
+      "category": "Esports",
+      "source": "Esports World Cup",
+      "is_feature": 0,
+      "sort_order": 4
+    },
+    {
+      "id": "bbf01ac0-2767-46c7-98dc-b90a29487423",
+      "created_at": "2026-08-25T12:19:58.303Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "Assassin's Creed Black Flag remake talk resurfaces",
+      "description": "A leaked domain registration has fans speculating.",
+      "category": "Rumor",
+      "source": "domain registration leak",
+      "is_feature": 0,
+      "sort_order": 5
+    }
+  ],
+  "newsletter_games": [
+    {
+      "id": "ce03e86c-4641-44ce-92df-9e16ebac6887",
+      "created_at": "2026-08-25T12:19:58.307Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "The Blood of Dawnwalker",
+      "description": "Built by former CD Projekt Red developers.",
+      "studio": "Rebel Wolves",
+      "genre": "Dark Fantasy RPG",
+      "art_colors": "#3a2233,#0d1512",
+      "sort_order": 0
+    },
+    {
+      "id": "956df850-76b2-4f42-9be3-8a0d2fa0de45",
+      "created_at": "2026-08-25T12:19:58.310Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "Marvel's Wolverine",
+      "description": "Following the template Spider-Man laid down.",
+      "studio": "Insomniac Games",
+      "genre": "Action-Adventure",
+      "art_colors": "#2a2410,#0d1512",
+      "sort_order": 1
+    },
+    {
+      "id": "f31d0875-cee4-4c61-8473-54b3e3eb5451",
+      "created_at": "2026-08-25T12:19:58.315Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "The Duskbloods",
+      "description": "A Switch 2 exclusive from the Elden Ring studio.",
+      "studio": "FromSoftware",
+      "genre": "Action RPG · Switch 2",
+      "art_colors": "#122a2e,#0d1512",
+      "sort_order": 2
+    },
+    {
+      "id": "173a7519-3331-4813-a6f6-69758dd1a940",
+      "created_at": "2026-08-25T12:19:58.321Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "Control Resonant",
+      "description": "Details are thin so far, but Remedy returning to the Control universe is worth watching.",
+      "studio": "Remedy Entertainment",
+      "genre": "Third-Person Shooter",
+      "art_colors": "#1c1030,#0d1512",
+      "sort_order": 3
+    }
+  ],
+  "newsletter_tips": [
+    {
+      "id": "ec621bab-3493-4461-a981-d30e479925fe",
+      "created_at": "2026-08-25T12:19:58.325Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "game_name": "Valorant",
+      "title": "Stop peeking head-on",
+      "description": "Use off-angles and pre-fire common sightlines.",
+      "sort_order": 0
+    },
+    {
+      "id": "3b51d54f-dc1c-48bd-9e1e-204266206530",
+      "created_at": "2026-08-25T12:19:58.330Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "game_name": "Fortnite",
+      "title": "Drill edits before you queue ranked",
+      "description": "Build fights are won in Creative.",
+      "sort_order": 1
+    },
+    {
+      "id": "dee15139-0611-42d5-9401-9e29d98fab03",
+      "created_at": "2026-08-25T12:19:58.336Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "game_name": "League of Legends",
+      "title": "Buy the ward before you need it",
+      "description": "Vision before objectives spawn, not after.",
+      "sort_order": 2
+    },
+    {
+      "id": "b64e19c2-ceba-4f1b-a915-22812668382c",
+      "created_at": "2026-08-25T12:19:58.341Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "game_name": "GTA Online",
+      "title": "Run your sell missions in a private lobby",
+      "description": "Griefers can't touch a solo session.",
+      "sort_order": 3
+    },
+    {
+      "id": "d7277b9a-ac86-468e-8e77-4f15dff78816",
+      "created_at": "2026-08-25T12:19:58.347Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "game_name": "Marvel Rivals",
+      "title": "Coordinate ultimates, don't hoard them",
+      "description": "A team-up ultimate combo wins fights.",
+      "sort_order": 4
+    }
+  ],
+  "newsletter_updates": [
+    {
+      "id": "6e6b549d-9e14-4b7b-8d13-b523e76d89ee",
+      "created_at": "2026-08-25T12:19:58.349Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "FORTNITE",
+      "status": "live",
+      "lines": "+ Added South Park crossover set\n+ New limited-time mode: Quints (5-player squads)",
+      "sort_order": 0
+    },
+    {
+      "id": "dce85704-a64b-4f46-8cca-fabadf5d831e",
+      "created_at": "2026-08-25T12:19:58.353Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "XBOX HARDWARE",
+      "status": "rumored",
+      "lines": "~ Next-gen Xbox Wireless Controller reportedly in testing\n~ Xbox Elite Controller Series 3 revision possibly in the pipeline",
+      "sort_order": 1
+    },
+    {
+      "id": "2b6ecd74-639e-407c-93a2-77b2cce3954f",
+      "created_at": "2026-08-25T12:19:58.360Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "GTA VI",
+      "status": "live",
+      "lines": "~ Release window holding at November 19, 2026\n~ Vice City map and dual-protagonist structure confirmed",
+      "sort_order": 2
+    },
+    {
+      "id": "a8b2d2fc-da8d-4be4-b6e4-81bc1f2b2579",
+      "created_at": "2026-08-25T12:19:58.364Z",
+      "newsletter_id": "3b744e97-081e-4367-9289-15e6816b205c",
+      "title": "WOLFENSTEIN",
+      "status": "rumored",
+      "lines": "~ New entry reportedly in development at MachineGames\n~ No official confirmation from Bethesda yet",
+      "sort_order": 3
+    }
+  ],
+  "users": [
+    {
+      "id": "0310487e-3df8-4090-bc52-be4086717219",
+      "created_at": "2026-08-25T13:18:30.786Z",
+      "username": "testuser",
+      "email": "test@test.com",
+      "password": "$2a$10$SgyL.4dz7K2Veh4bdhiO5eL6WbTyj72X/UqyOmDJgZWTF4AknMk1q",
+      "is_active": true
+    },
+    {
+      "id": "b55b7a4c-2b12-4156-980d-d884569f83b1",
+      "created_at": "2026-08-25T13:19:38.744Z",
+      "username": "newuser2",
+      "email": "new2@test.com",
+      "password": "$2a$10$VOuQb.ON/scg0jzIQXz8QuEkqOz17lvQpJh3s256BIc63xH0VF7Sy",
+      "is_active": true
+    },
+    {
+      "id": "f567c82b-73ca-49e2-84b1-b12372fdea19",
+      "created_at": "2026-08-25T13:20:44.208Z",
+      "username": "testuser99",
+      "email": "t99@test.com",
+      "password": "$2a$10$ia9pSds8EfQvhCi9RDs3YuaJIk69B6NSfXqqnAWDCU5zXKEuCgZX6",
+      "is_active": true
+    },
+    {
+      "id": "b37e9db7-8e7c-4f57-9296-30b245b365a8",
+      "created_at": "2026-08-25T13:38:00.694Z",
+      "username": "finaltest2",
+      "email": "ft2@test.com",
+      "password": "$2a$10$zs4Mjnw/Zd52rB1neMnimO4LCwytB5UAnamPUg.WMiCqvBf5ONqTm",
+      "is_active": true
+    },
+    {
+      "id": "87890200-4076-4d42-b867-01d674bc1a34",
+      "created_at": "2026-08-25T15:04:57.276Z",
+      "username": "e2euser",
+      "email": "e2e@test.com",
+      "password": "$2a$10$OUZHjbcUZw6yYYDMEUkoGOPsK8K2uPzPm3wsVwcRcAD0j16EaCXYO",
+      "is_active": true
+    },
+    {
+      "id": "a6456e26-1098-4033-81ac-063cc25d7d7a",
+      "created_at": "2026-08-25T16:08:55.524Z",
+      "username": "e2e3",
+      "email": "e2e3@test.com",
+      "password": "$2a$10$163jCP97b6iv9jEliZC9GuPh.Qh30Xbzrdinu00BE7BYFzKzoCo0y",
+      "is_active": true
+    }
+  ]
+}

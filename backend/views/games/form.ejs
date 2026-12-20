@@ -1,0 +1,52 @@
+<%- include('../partials/header', { active: 'games' }) %>
+
+<div class="page-header">
+  <h1><%= game ? 'Edit Game' : 'Add Game' %></h1>
+  <a href="/admin/games" class="btn btn-sm">Back to Games</a>
+</div>
+
+<form method="POST" action="<%= game ? '/admin/games/' + game.id : '/admin/games' %>" class="form-card">
+  <label>
+    <span>Title *</span>
+    <input type="text" name="title" value="<%= game ? game.title : '' %>" required>
+  </label>
+
+  <label>
+    <span>Description</span>
+    <textarea name="description" rows="3"><%= game ? game.description : '' %></textarea>
+  </label>
+
+  <div class="form-row">
+    <label>
+      <span>Genre</span>
+      <input type="text" name="genre" value="<%= game ? game.genre : '' %>" placeholder="e.g. Action RPG · Exclusive">
+    </label>
+    <label>
+      <span>Platforms</span>
+      <input type="text" name="platforms" value="<%= game ? game.platforms : '' %>" placeholder="e.g. PS5 · XSX">
+    </label>
+  </div>
+
+  <div class="form-row">
+    <label>
+      <span>Release Date</span>
+      <input type="date" name="release_date" value="<%= game ? game.release_date : '' %>">
+    </label>
+    <label>
+      <span>Featured</span>
+      <select name="featured">
+        <option value="0" <%= game && !game.featured ? 'selected' : '' %>>No</option>
+        <option value="1" <%= game && game.featured ? 'selected' : '' %>>Yes</option>
+      </select>
+    </label>
+  </div>
+
+  <label>
+    <span>Icon SVG (inner content only — no &lt;svg&gt; wrapper)</span>
+    <textarea name="icon_svg" rows="4" class="mono"><%= game ? game.icon_svg : '' %></textarea>
+  </label>
+
+  <button type="submit" class="btn btn-primary"><%= game ? 'Update Game' : 'Create Game' %></button>
+</form>
+
+<%- include('../partials/footer') %>

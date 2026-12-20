@@ -1,0 +1,37 @@
+<%- include('partials/header', { active: 'dashboard' }) %>
+
+<div class="page-header">
+  <h1>Dashboard</h1>
+  <p>Welcome back, <%= admin.username %>.</p>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.games %></div>
+    <div class="stat-label">Games Tracked</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.news %></div>
+    <div class="stat-label">News Articles</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.subscribers %></div>
+    <div class="stat-label">Active Subscribers</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.newsletters %></div>
+    <div class="stat-label">Newsletters</div>
+  </div>
+</div>
+
+<div class="quick-actions">
+  <h2>Quick Actions</h2>
+  <div class="action-grid">
+    <a href="/admin/games/new" class="action-card">Add New Game</a>
+    <a href="/admin/news/new" class="action-card">Write News Article</a>
+    <a href="/admin/ticker" class="action-card">Manage Ticker</a>
+    <a href="/admin/password" class="action-card">Change Password</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

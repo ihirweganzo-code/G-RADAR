@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — GRADAR</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/public/admin.css">
+</head>
+<body class="login-body">
+  <div class="login-card">
+    <div class="login-brand">
+      <svg viewBox="0 0 32 32" fill="none" width="36" height="36">
+        <path d="M16 2 29 9v14L16 30 3 23V9z" fill="#150f20" stroke="#4defff" stroke-width="2" />
+        <path d="M16 2v14m0 0L3 9m13 7 13-7M16 16v14" stroke="#ff3ea5" stroke-width="1.5" />
+      </svg>
+      <h1>GRADAR</h1>
+      <p>Sign in to your account</p>
+    </div>
+    <% if (error) { %>
+      <div class="flash flash-error"><%= error %></div>
+    <% } %>
+    <% if (locals.flash) { %>
+      <div class="flash flash-<%= flash.type %>"><%= flash.message %></div>
+    <% } %>
+    <form method="POST" action="/user/login" class="login-form">
+      <label>
+        <span>Username or Email</span>
+        <input type="text" name="login" required autofocus autocomplete="username" placeholder="Enter your username or email">
+      </label>
+      <label>
+        <span>Password</span>
+        <input type="password" name="password" required autocomplete="current-password">
+      </label>
+      <button type="submit" class="btn btn-primary">Sign In</button>
+    </form>
+    <div class="login-footer">
+      <p>Don't have an account? <a href="/user/register">Create one</a></p>
+      <p><a href="/">Back to GRADAR</a></p>
+    </div>
+  </div>
+</body>
+</html>

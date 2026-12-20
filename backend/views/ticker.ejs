@@ -1,0 +1,39 @@
+<%- include('partials/header', { active: 'ticker' }) %>
+
+<div class="page-header">
+  <h1>Ticker Items</h1>
+</div>
+
+<div class="form-card" style="max-width:600px; margin-bottom:2rem">
+  <form method="POST" action="/admin/ticker" style="display:flex; gap:8px;">
+    <input type="text" name="text" placeholder="New ticker headline..." required style="flex:1">
+    <button type="submit" class="btn btn-primary btn-sm">Add</button>
+  </form>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Headline</th>
+        <th>Order</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr>
+          <td><%= item.text %></td>
+          <td><%= item.sort_order %></td>
+          <td class="actions">
+            <form method="POST" action="/admin/ticker/<%= item.id %>/delete" style="display:inline" onsubmit="return confirm('Remove this ticker item?')">
+              <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>

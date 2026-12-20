@@ -1,0 +1,35 @@
+<%- include('partials/header', { active: 'subscribers' }) %>
+
+<div class="page-header">
+  <h1>Subscribers</h1>
+  <span class="badge"><%= subscribers.filter(s => s.is_active).length %> active</span>
+</div>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Subscribed</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% subscribers.forEach(s => { %>
+        <tr>
+          <td><%= s.email %></td>
+          <td><span class="badge badge-<%= s.is_active ? 'active' : 'inactive' %>"><%= s.is_active ? 'Active' : 'Unsubscribed' %></span></td>
+          <td><%= s.created_at %></td>
+          <td class="actions">
+            <form method="POST" action="/admin/subscribers/<%= s.id %>/delete" style="display:inline" onsubmit="return confirm('Remove this subscriber?')">
+              <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('partials/footer') %>
