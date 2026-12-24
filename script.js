@@ -149,7 +149,7 @@ function renderReleases() {
     const cards = groups[status].map((g, i) => {
       const platforms = (g.platform_list || splitTokens(g.platforms)).join(' / ');
       return `
-        <article class="cart ${g.featured ? 'cart--featured' : ''}" data-tilt data-game-id="${escapeHtml(g.id)}">
+        <article class="cart ${g.featured ? 'cart--featured' : ''}" data-tilt data-game-id="${escapeHtml(g.id)}" tabindex="0" aria-label="${escapeHtml(g.title)} — press Enter for details">
           <div class="cart-body">
             <div class="cart-topline">
               <svg class="cart-icon" viewBox="0 0 64 64" aria-hidden="true">
@@ -166,7 +166,10 @@ function renderReleases() {
             </div>
             <div class="cart-meta">
               <span>${escapeHtml(formatDate(g.release_date))}</span>
-              <button type="button" class="cart-radar-btn" data-radar-locate="${escapeHtml(g.id)}">Locate on radar ↑</button>
+              <div class="card-actions">
+                <button type="button" class="watch-btn" data-watch-toggle="${escapeHtml(g.id)}" data-watch-kind="release" data-watch-title="${escapeHtml(g.title)}" aria-pressed="false" aria-label="Save ${escapeHtml(g.title)} to watchlist" title="Save to watchlist"><span class="watch-icon" aria-hidden="true">☆</span><span class="watch-label">Watch</span></button>
+                <button type="button" class="cart-radar-btn" data-radar-locate="${escapeHtml(g.id)}">Locate on radar ↑</button>
+              </div>
             </div>
           </div>
           <div class="cart-spine" aria-hidden="true"></div>

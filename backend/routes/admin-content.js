@@ -12,6 +12,138 @@ function nextSortOrder(items) {
   return items.reduce((max, item) => Math.max(max, item.sort_order || 0), -1) + 1;
 }
 
+// --- Dashboard summary API (JSON) ---
+function splitList(value) {
+  if (Array.isArray(value)) return value.map(v => String(v).trim()).filter(Boolean);
+  return String(value || '').split(/\s*[,·/|]\s*/).map(v => v.trim()).filter(Boolean);
+}
+
+function countMap(items, keyFn) {
+  const map = new Map();
+  for (const item of items) {
+    const raw = keyFn(item);
+    const keys = Array.isArray(raw) ? raw : [raw];
+    for (const key of keys) {
+      const k = String(key || 'Other');
+      map.set(k, (map.get(k) || 0) + 1);
+    }
+  }
+  return [...map.entries()].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+function monthLabel(key) {
+  if (!key || !/^\d{4}-\d{2}/.test(key)) return key || 'Unknown';
+  const [year, month] = key.split('-');
+  const names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${names[Math.max(0, Math.min(11, parseInt(month, 10) - 1))]} ${year.slice(2)}`;
+}
+
+function byMonth(items, dateFn) {
+  const map = new Map();
+  for (const item of items) {
+    const date = dateFn(item);
+    if (!date) continue;
+    const key = String(date).slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(key)) continue;
+    map.set(key, (map.get(key) || 0) + 1);
+  }
+  return [...map.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([key, count]) => ({ key, label: monthLabel(key), count }));
+}
+
+function gameStatusFor(game) {
+  if (!game.release_date) return 'tba';
+  const t = new Date(`${game.release_date}T00:00:00`);
+  if (Number.isNaN(t.getTime())) return 'tba';
+  return t.getTime() > Date.now() ? 'upcoming' : 'released';
+}
+
+router.get('/api/summary', (req, res) => {
+  const releases = getAll('games');
+  const library = getAll('library_games');
+  const news = getAll('news');
+  const tips = getAll('pro_tips');
+  const users = getAll('users');
+  const subscribers = getAll('subscribers');
+  const newsletters = getAll('newsletters');
+  const ticker = getAll('ticker_items');
+
+  const statusCounts = { upcoming: 0, released: 0, tba: 0 };
+  releases.forEach(g => { statusCounts[gameStatusFor(g)]++; });
+
+  const watchCounts = new Map();
+  users.forEach(u => (Array.isArray(u.watchlist) ? u.watchlist : []).forEach(id => {
+    watchCounts.set(id, (watchCounts.get(id) || 0) + 1);
+  }));
+  const topWatchlist = [...watchCounts.entries()]
+    .map(([id, count]) => {
+      const g = getById('games', id);
+      if (g) return { id, title: g.title, kind: 'release', count };
+      const l = getById('library_games', id);
+      if (l) return { id, title: l.title, kind: 'library', count };
+      return null;
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.count - a.count)
+    .slice(0, 6);
+
+  const recentUsers = users.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5)
+    .map(u => ({ username: u.username, email: u.email, created_at: u.created_at }));
+  const recentSubscribers = subscribers.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 6)
+    .map(s => ({ email: s.email, is_active: !!s.is_active, created_at: s.created_at }));
+  const recentNews = news.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5)
+    .map(a => ({ title: a.title, category: a.category, created_at: a.created_at }));
+  const recentReleases = releases.slice().sort((a, b) => new Date(b.created_at) - new Date(a.created_at)).slice(0, 5)
+    .map(g => ({ title: g.title, release_date: g.release_date, status: gameStatusFor(g), created_at: g.created_at }));
+  const recentNewsletters = newsletters.slice().sort((a, b) => (b.issue_number || 0) - (a.issue_number || 0)).slice(0, 4)
+    .map(n => ({ id: n.id, issue_number: n.issue_number, title: n.title, created_at: n.created_at }));
+
+  const activity = [
+    ...users.map(u => ({ type: 'user', text: `New user @${u.username}`, at: u.created_at })),
+    ...subscribers.map(s => ({ type: 'subscriber', text: `Newsletter signup ${s.email}`, at: s.created_at })),
+    ...news.map(n => ({ type: 'news', text: `Article: ${n.title}`, at: n.created_at })),
+    ...releases.map(g => ({ type: 'release', text: `Release tracked: ${g.title}`, at: g.created_at })),
+    ...newsletters.map(n => ({ type: 'newsletter', text: `Newsletter #${n.issue_number}`, at: n.created_at })),
+  ].filter(a => a.at).sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, 12);
+
+  res.json({
+    generated_at: new Date().toISOString(),
+    totals: {
+      releases: releases.length,
+      upcoming: statusCounts.upcoming,
+      library: library.length,
+      news: news.length,
+      tips: tips.length,
+      users: users.length,
+      subscribersActive: subscribers.filter(s => s.is_active).length,
+      subscribersTotal: subscribers.length,
+      newsletters: newsletters.length,
+      tickerActive: ticker.filter(t => t.is_active).length,
+    },
+    charts: {
+      releasesByMonth: byMonth(releases, g => g.release_date),
+      releasesByGenre: countMap(releases, g => String(g.genre || 'Other').split(/\s*·\s*/).map(s => s.trim()).filter(Boolean)),
+      releasesByStatus: statusCounts,
+      libraryByGenre: countMap(library, g => g.genre || 'Other'),
+      libraryByPlatform: countMap(library, g => splitList(g.platforms)),
+      newsByCategory: countMap(news, a => String(a.category || 'General').split(/\s*·\s*/)[0].trim() || 'General'),
+      tipsByGame: countMap(tips, t => t.game_name || 'General'),
+      subscribersByMonth: byMonth(subscribers, s => s.created_at),
+      usersByMonth: byMonth(users, u => u.created_at),
+    },
+    topWatchlist,
+    recent: {
+      users: recentUsers,
+      subscribers: recentSubscribers,
+      news: recentNews,
+      releases: recentReleases,
+      newsletters: recentNewsletters,
+    },
+    activity,
+  });
+});
+
 // Dashboard
 router.get('/', (req, res) => {
   const games = getAll('games');

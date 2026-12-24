@@ -20,6 +20,7 @@
     <script src="script.js" defer></script>
     <script src="library.js" defer></script>
     <script src="radar3d.js" defer></script>
+    <script src="interactive.js" defer></script>
 </head>
 
 <body id="top">
@@ -35,14 +36,19 @@
                 </svg>
                 GRADAR
             </a>
-            <input class="nav-search" id="gameSearch" type="search" placeholder="Search games, genres…"
-                aria-label="Search games">
+            <div class="nav-search-wrap" id="searchWrap">
+                <input class="nav-search" id="gameSearch" type="search" placeholder="Search games, genres…"
+                    aria-label="Search games" aria-controls="searchDropdown" aria-expanded="false"
+                    aria-autocomplete="list" autocomplete="off" spellcheck="false" title="Press / to search">
+                <div class="search-dropdown" id="searchDropdown" role="listbox" aria-label="Search results" hidden></div>
+            </div>
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
             <nav class="main-nav" id="mainNav" aria-label="Primary">
                 <a href="#releases">Releases</a>
                 <a href="#library">Library</a>
+                <a href="#watchlist" id="navWatchlist">Watchlist <span class="nav-badge" id="watchCount" hidden>0</span></a>
                 <a href="#news">News</a>
                 <a href="#tips">Tips</a>
                 <a href="/newsletter">Newsletter</a>
@@ -155,6 +161,22 @@
         </div>
     </section>
 
+    <!-- ================= Watchlist ================= -->
+    <section id="watchlist" class="watchlist wrap">
+        <div class="section-head">
+            <p class="eyebrow">// saved signals</p>
+            <h2>Your Watchlist</h2>
+            <p class="section-sub">Games you're tracking. Synced to your account when signed in, or kept on this device as a guest.</p>
+        </div>
+        <div class="watchlist-toolbar">
+            <p class="watchlist-hint" id="watchlistHint">Saved on this device. Sign in to sync across browsers.</p>
+            <button type="button" id="watchlistClear" class="btn btn-3d btn-ghost btn-compact" hidden>Clear watchlist</button>
+        </div>
+        <div class="watchlist-grid" id="watchlistGrid">
+            <div class="loading-placeholder">Loading watchlist…</div>
+        </div>
+    </section>
+
     <!-- ================= News ================= -->
     <section id="news" class="news wrap">
         <div class="section-head">
@@ -250,6 +272,17 @@
         </div>
     </section>
 
+    <!-- ================= Detail Modal ================= -->
+    <div class="modal" id="gameModal" hidden>
+        <div class="modal-backdrop" data-modal-close></div>
+        <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+            <button type="button" class="modal-close" data-modal-close aria-label="Close details">
+                <span aria-hidden="true">×</span>
+            </button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
     <!-- ================= Footer ================= -->
     <footer class="site-footer">
         <div class="wrap footer-inner">
@@ -268,6 +301,7 @@
                     <h4>Explore</h4>
                     <a href="#releases">Releases</a>
                     <a href="#library">Library</a>
+                    <a href="#watchlist">Watchlist</a>
                     <a href="#news">News</a>
                     <a href="#tips">Pro Tips</a>
                 </div>

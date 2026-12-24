@@ -1,5 +1,5 @@
 const express = require('express');
-const { getAll, getById, countAll, groupBy } = require('../db/database');
+const { getAll, getById, insert, update, countAll, groupBy } = require('../db/database');
 
 const router = express.Router();
 
@@ -215,6 +215,75 @@ router.get('/newsletters/:id', (req, res) => {
   const updates = getAll('newsletter_updates').filter(u => u.newsletter_id === newsletter.id);
 
   res.json({ ...newsletter, news, games, tips, updates });
+});
+
+// --- Watchlist (per-user, session authenticated) ---
+function currentUser(req) {
+  if (!req.session || !req.session.userId) return null;
+  const user = getById('users', req.session.userId);
+  return user && user.is_active !== false ? user : null;
+}
+
+function watchlistIds(user) {
+  return Array.isArray(user.watchlist) ? user.watchlist.filter(id => typeof id === 'string') : [];
+}
+
+function resolveWatchlist(ids) {
+  const items = [];
+  for (const id of ids) {
+    const release = getById('games', id);
+    if (release) {
+      items.push({ kind: 'release', game: decorateGame(release) });
+      continue;
+    }
+    const libraryGame = getById('library_games', id);
+    if (libraryGame) items.push({ kind: 'library', game: decorateLibraryGame(libraryGame) });
+  }
+  return items;
+}
+
+router.get('/watchlist', (req, res) => {
+  const user = currentUser(req);
+  if (!user) return res.status(401).json({ error: 'Sign in to use your synced watchlist', ids: [], items: [] });
+  const ids = watchlistIds(user);
+  res.json({ ids, items: resolveWatchlist(ids) });
+});
+
+router.post('/watchlist/toggle', (req, res) => {
+  const user = currentUser(req);
+  if (!user) return res.status(401).json({ error: 'Sign in to save a watchlist' });
+  const id = String(req.body.id || '').trim();
+  if (!id || !(getById('games', id) || getById('library_games', id))) {
+    return res.status(404).json({ error: 'Game not found' });
+  }
+  const ids = watchlistIds(user);
+  const watching = !ids.includes(id);
+  const nextIds = watching ? [...ids, id] : ids.filter(x => x !== id);
+  update('users', user.id, { watchlist: nextIds });
+  res.json({ watching, ids: nextIds, items: resolveWatchlist(nextIds) });
+});
+
+router.post('/watchlist/sync', (req, res) => {
+  const user = currentUser(req);
+  if (!user) return res.status(401).json({ error: 'Sign in to sync your watchlist' });
+  const incoming = Array.isArray(req.body.ids) ? req.body.ids.slice(0, 100) : [];
+  const merged = [...watchlistIds(user)];
+  for (const raw of incoming) {
+    const id = String(raw || '');
+    if (!merged.includes(id) && (getById('games', id) || getById('library_games', id))) {
+      merged.push(id);
+    }
+  }
+  update('users', user.id, { watchlist: merged });
+  res.json({ ids: merged, items: resolveWatchlist(merged) });
+});
+
+router.delete('/watchlist/:id', (req, res) => {
+  const user = currentUser(req);
+  if (!user) return res.status(401).json({ error: 'Sign in to manage your watchlist' });
+  const nextIds = watchlistIds(user).filter(id => id !== req.params.id);
+  update('users', user.id, { watchlist: nextIds });
+  res.json({ ids: nextIds, items: resolveWatchlist(nextIds) });
 });
 
 // --- Search across everything ---

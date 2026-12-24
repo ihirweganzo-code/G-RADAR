@@ -1,57 +1,157 @@
 <%- include('partials/header', { active: 'dashboard' }) %>
 
-<div class="page-header">
-  <h1>Dashboard</h1>
-  <p>Welcome back, <%= admin.username %>.</p>
+<div class="page-header dash-header">
+  <div>
+    <h1>Dashboard</h1>
+    <p class="dash-sub">Welcome back, <%= admin.username %>. Live overview of the GRADAR network.</p>
+  </div>
+  <div class="dash-header-actions">
+    <span class="dash-clock" id="dashClock">--:--:--</span>
+    <button type="button" class="btn btn-sm" id="dashRefresh">↻ Refresh</button>
+  </div>
 </div>
 
-<div class="stats-grid">
+<div class="stats-grid" id="dashStats">
   <div class="stat-card">
-    <div class="stat-number"><%= stats.games %></div>
+    <div class="stat-number" data-stat="releases"><%= stats.games %></div>
     <div class="stat-label">Releases Tracked</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.upcoming %></div>
+    <div class="stat-number" data-stat="upcoming"><%= stats.upcoming %></div>
     <div class="stat-label">Upcoming Launches</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.library %></div>
+    <div class="stat-number" data-stat="library"><%= stats.library %></div>
     <div class="stat-label">Library Games</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.news %></div>
+    <div class="stat-number" data-stat="news"><%= stats.news %></div>
     <div class="stat-label">News Articles</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.tips %></div>
+    <div class="stat-number" data-stat="tips"><%= stats.tips %></div>
     <div class="stat-label">Pro Tips</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.newsletters %></div>
+    <div class="stat-number" data-stat="newsletters"><%= stats.newsletters %></div>
     <div class="stat-label">Newsletters</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.subscribers %></div>
+    <div class="stat-number" data-stat="subscribersActive"><%= stats.subscribers %></div>
     <div class="stat-label">Active Subscribers</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.users %></div>
+    <div class="stat-number" data-stat="users"><%= stats.users %></div>
     <div class="stat-label">Registered Users</div>
   </div>
 </div>
 
-<div class="quick-actions">
+<div class="dash-grid">
+  <section class="dash-card dash-card--wide">
+    <div class="dash-card-head">
+      <div>
+        <h2>Releases by month</h2>
+        <span>Launch windows currently on the radar</span>
+      </div>
+      <span class="badge" id="chartReleasesMeta">—</span>
+    </div>
+    <div class="chart-wrap"><canvas id="chartReleases" height="230" aria-label="Releases by month chart"></canvas></div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>Library by genre</h2>
+        <span>How the catalogue is grouped</span>
+      </div>
+    </div>
+    <div class="chart-wrap chart-wrap--donut">
+      <canvas id="chartLibrary" height="230" aria-label="Library games by genre chart"></canvas>
+      <div class="donut-legend" id="libraryLegend"></div>
+    </div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>News categories</h2>
+        <span>What the grid is talking about</span>
+      </div>
+    </div>
+    <div class="chart-wrap"><canvas id="chartNews" height="230" aria-label="News categories chart"></canvas></div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>Audience growth</h2>
+        <span>Subscribers and users by month</span>
+      </div>
+      <div class="chart-key">
+        <span><i style="--c:#4defff"></i>Subscribers</span>
+        <span><i style="--c:#ff3ea5"></i>Users</span>
+      </div>
+    </div>
+    <div class="chart-wrap"><canvas id="chartAudience" height="230" aria-label="Audience growth chart"></canvas></div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>Most watched</h2>
+        <span>Top games on user watchlists</span>
+      </div>
+    </div>
+    <div id="dashWatchlist" class="dash-list"><p class="dash-empty">Loading watchlist activity…</p></div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>Recent activity</h2>
+        <span>Latest events across the network</span>
+      </div>
+    </div>
+    <div id="dashActivity" class="dash-activity"><p class="dash-empty">Loading activity…</p></div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>Latest users</h2>
+        <span>New operators on the grid</span>
+      </div>
+      <a href="/admin/users" class="btn btn-sm">All users</a>
+    </div>
+    <div id="dashUsers" class="dash-list"><p class="dash-empty">Loading users…</p></div>
+  </section>
+
+  <section class="dash-card">
+    <div class="dash-card-head">
+      <div>
+        <h2>Latest subscribers</h2>
+        <span>Recent newsletter signups</span>
+      </div>
+      <a href="/admin/subscribers" class="btn btn-sm">All subscribers</a>
+    </div>
+    <div id="dashSubscribers" class="dash-list"><p class="dash-empty">Loading subscribers…</p></div>
+  </section>
+</div>
+
+<div class="quick-actions" style="margin-top:32px">
   <h2>Quick Actions</h2>
   <div class="action-grid">
-    <a href="/admin/games/new" class="action-card">Add Release</a>
-    <a href="/admin/library/new" class="action-card">Add Library Game</a>
-    <a href="/admin/news/new" class="action-card">Write News Article</a>
+    <a href="/admin/games/new" class="action-card">＋ Add Release</a>
+    <a href="/admin/library/new" class="action-card">＋ Add Library Game</a>
+    <a href="/admin/news/new" class="action-card">＋ Write News Article</a>
     <a href="/admin/newsletters" class="action-card">Build Newsletter</a>
     <a href="/admin/tips" class="action-card">Manage Pro Tips</a>
     <a href="/admin/ticker" class="action-card">Manage Ticker</a>
-    <a href="/admin/users" class="action-card">View Users</a>
+    <a href="/admin/users" class="action-card">Manage Users</a>
     <a href="/admin/password" class="action-card">Change Password</a>
   </div>
 </div>
+
+<script src="/public/admin-dashboard.js" defer></script>
 
 <%- include('partials/footer') %>

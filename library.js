@@ -71,7 +71,7 @@ function renderLibrary() {
         ? `<img src="${escapeHtmlLib(game.image_url)}" alt="${escapeHtmlLib(game.title)} cover" loading="lazy">`
         : `<b>${escapeHtmlLib(game.title)}</b>`;
       return `
-        <article class="game" data-tilt data-library-id="${escapeHtmlLib(game.id)}" style="--h:${hue}">
+        <article class="game" data-tilt data-library-id="${escapeHtmlLib(game.id)}" style="--h:${hue}" tabindex="0" aria-label="${escapeHtmlLib(game.title)} — press Enter for details">
           <div class="poster">${cover}<span class="poster-year">${escapeHtmlLib(game.year || '—')}</span></div>
           <div class="game-body">
             <h3>${escapeHtmlLib(game.title)}</h3>
@@ -79,7 +79,10 @@ function renderLibrary() {
             <p>${escapeHtmlLib(game.description || '')}</p>
             <div class="game-footer">
               <small>${escapeHtmlLib(platforms.join(' / '))}</small>
-              <button type="button" class="game-radar-btn" data-library-radar="${escapeHtmlLib(game.id)}">Scan in 3D</button>
+              <div class="game-actions">
+                <button type="button" class="watch-btn watch-btn--lib" data-watch-toggle="${escapeHtmlLib(game.id)}" data-watch-kind="library" data-watch-title="${escapeHtmlLib(game.title)}" aria-pressed="false" aria-label="Save ${escapeHtmlLib(game.title)} to watchlist" title="Save to watchlist"><span class="watch-icon" aria-hidden="true">☆</span><span class="watch-label">Watch</span></button>
+                <button type="button" class="game-radar-btn" data-library-radar="${escapeHtmlLib(game.id)}">Scan in 3D</button>
+              </div>
             </div>
           </div>
         </article>`;
@@ -224,13 +227,16 @@ function renderUser(user) {
       meta.textContent = joined ? `Operator since ${joined}` : 'Signal locked';
     }
     if (navAccount) navAccount.textContent = `@${user.username}`;
+    window.GRADAR_AUTH_USER = user;
   } else {
     authShell.classList.remove('is-authenticated');
     authShell.querySelectorAll('[data-auth-tab]').forEach(btn => btn.classList.remove('is-hidden'));
     if (profilePanel) profilePanel.hidden = true;
     if (navAccount) navAccount.textContent = 'Account';
+    window.GRADAR_AUTH_USER = null;
     showAuthTab(currentAuthTab);
   }
+  window.dispatchEvent(new CustomEvent('gradar:auth', { detail: { user: user || null } }));
 }
 
 if (authShell) {

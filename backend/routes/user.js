@@ -35,6 +35,7 @@ function publicUser(user) {
     username: user.username,
     email: user.email,
     is_active: user.is_active !== false,
+    watchlist: Array.isArray(user.watchlist) ? user.watchlist : [],
     created_at: user.created_at,
   };
 }
@@ -93,7 +94,7 @@ router.post('/register', registerLimiter, (req, res) => {
   }
 
   const hash = bcrypt.hashSync(password, 10);
-  const user = insert('users', { username, email, password: hash, is_active: true });
+  const user = insert('users', { username, email, password: hash, is_active: true, watchlist: [] });
 
   startUserSession(req, user, err => {
     if (err) return fail(500, 'Could not start session');
