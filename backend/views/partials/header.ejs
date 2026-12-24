@@ -22,9 +22,15 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
           Dashboard
         </a>
+
+        <div class="nav-group-label">Content</div>
         <a href="/admin/games" class="<%= typeof active !== 'undefined' && active === 'games' ? 'active' : '' %>">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 12h4m2 0h4m-6-2v4m4-4v4"/></svg>
-          Games
+          Releases
+        </a>
+        <a href="/admin/library" class="<%= typeof active !== 'undefined' && active === 'library' ? 'active' : '' %>">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l4 1-2 14-4-1z"/></svg>
+          Game Library
         </a>
         <a href="/admin/news" class="<%= typeof active !== 'undefined' && active === 'news' ? 'active' : '' %>">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 9v11"/></svg>
@@ -34,21 +40,28 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M4 8l8 6 8-6"/></svg>
           Newsletters
         </a>
-        <a href="/admin/ticker" class="<%= typeof active !== 'undefined' && active === 'ticker' ? 'active' : '' %>">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-          Ticker
-        </a>
         <a href="/admin/tips" class="<%= typeof active !== 'undefined' && active === 'tips' ? 'active' : '' %>">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z"/></svg>
           Pro Tips
         </a>
+        <a href="/admin/ticker" class="<%= typeof active !== 'undefined' && active === 'ticker' ? 'active' : '' %>">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          Ticker
+        </a>
+
+        <div class="nav-group-label">Audience</div>
         <a href="/admin/subscribers" class="<%= typeof active !== 'undefined' && active === 'subscribers' ? 'active' : '' %>">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-8 0v2"/><circle cx="12" cy="7" r="4"/></svg>
           Subscribers
         </a>
+        <a href="/admin/users" class="<%= typeof active !== 'undefined' && active === 'users' ? 'active' : '' %>">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-3-3.87M9 21v-2a4 4 0 013-3.87M12 7a4 4 0 110 8 4 4 0 010-8z"/></svg>
+          Users
+        </a>
       </nav>
       <div class="sidebar-footer">
         <a href="/" target="_blank">View Site</a>
+        <a href="/admin/password">Change Password</a>
         <a href="/admin/logout">Logout</a>
       </div>
     </aside>

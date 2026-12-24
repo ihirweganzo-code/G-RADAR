@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GRADAR — Game Release Radar</title>
     <meta name="description"
-        content="GRADAR tracks upcoming game releases with live countdowns, breaking gaming news, and a weekly digest.">
+        content="GRADAR tracks upcoming game releases with live countdowns, an interactive 3D radar, gaming news, a grouped game library, and a weekly digest.">
     <meta property="og:title" content="GRADAR — Game Release Radar">
     <meta property="og:description" content="Every launch. On your radar. Live countdowns, news, and release intel — zero noise.">
     <meta property="og:type" content="website">
@@ -19,6 +19,7 @@
     <link rel="stylesheet" href="library.css">
     <script src="script.js" defer></script>
     <script src="library.js" defer></script>
+    <script src="radar3d.js" defer></script>
 </head>
 
 <body id="top">
@@ -34,16 +35,18 @@
                 </svg>
                 GRADAR
             </a>
-            <input class="nav-search" id="gameSearch" type="search" placeholder="Search games" aria-label="Search games">
+            <input class="nav-search" id="gameSearch" type="search" placeholder="Search games, genres…"
+                aria-label="Search games">
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
             <nav class="main-nav" id="mainNav" aria-label="Primary">
                 <a href="#releases">Releases</a>
-                <a href="#library">Games</a>
+                <a href="#library">Library</a>
                 <a href="#news">News</a>
-                <a href="#register">Register</a>
+                <a href="#tips">Tips</a>
                 <a href="/newsletter">Newsletter</a>
+                <a href="#register" id="navAccount">Account</a>
                 <a class="nav-cta" href="#signup">Get Alerts</a>
             </nav>
         </div>
@@ -70,38 +73,32 @@
                 news, and release intel — zero noise.</p>
             <div class="hero-actions">
                 <a href="#releases" class="btn btn-3d btn-primary">Browse Releases</a>
-                <a href="#news" class="btn btn-3d btn-ghost">Latest News</a>
+                <a href="#library" class="btn btn-3d btn-ghost">Explore Library</a>
             </div>
             <div class="hero-stats">
-                <div><strong id="statGames">120+</strong><span>games tracked</span></div>
+                <div><strong id="statGames">120+</strong><span>releases tracked</span></div>
+                <div><strong id="statLibrary">22</strong><span>library games</span></div>
                 <div><strong id="statPlatforms">14</strong><span>platforms covered</span></div>
                 <div><strong>FRI</strong><span>weekly digest</span></div>
             </div>
         </div>
-        <div class="hero-stage" aria-hidden="true">
-            <div class="cart-float cart-float--1">
-                <svg viewBox="0 0 64 64">
-                    <path d="M21 22h22c9 0 16 7 17 16l1 7c.4 4-4 6.6-7 4.3L46 43H18l-8 6.3c-3 2.3-7.4-.3-7-4.3l1-7c1-9 8-16 17-16z"
-                        fill="#4defff" />
-                    <rect x="16" y="30" width="12" height="4" rx="2" fill="#0b0714" />
-                    <circle cx="41" cy="29" r="2.5" fill="#0b0714" />
-                    <circle cx="47" cy="34" r="2.5" fill="#0b0714" />
-                </svg>
-            </div>
-            <div class="cart-float cart-float--2">
-                <svg viewBox="0 0 64 64">
-                    <rect x="12" y="8" width="40" height="48" rx="4" fill="#ffc145" />
-                    <rect x="19" y="15" width="26" height="16" rx="2" fill="#150f20" />
-                    <rect x="19" y="40" width="26" height="9" rx="2" fill="#150f20" opacity=".5" />
-                </svg>
-            </div>
-            <div class="cart-float cart-float--3">
-                <svg viewBox="0 0 64 64">
-                    <circle cx="32" cy="32" r="26" fill="#ff3ea5" />
-                    <circle cx="32" cy="32" r="26" fill="none" stroke="#ffffff" opacity=".2" stroke-width="2" />
-                    <circle cx="32" cy="32" r="9" fill="#150f20" />
-                    <circle cx="32" cy="32" r="3.5" fill="#f3effa" opacity=".8" />
-                </svg>
+        <div class="hero-stage">
+            <div class="radar-shell" id="radarShell">
+                <canvas id="radar3d" class="radar-canvas" tabindex="0" role="application"
+                    aria-label="Interactive 3D release radar. Drag to orbit, scroll to zoom, click or press Enter to inspect a blip."></canvas>
+                <div class="radar-topline">
+                    <span class="radar-live"><i></i>LIVE RADAR</span>
+                    <span class="radar-hint">drag · scroll · click</span>
+                </div>
+                <div class="radar-legend" id="radarLegend">
+                    <span><i style="--dot:#4defff"></i>Upcoming</span>
+                    <span><i style="--dot:#ff3ea5"></i>Featured</span>
+                    <span><i style="--dot:#ffc145"></i>Out now</span>
+                    <span><i style="--dot:#9c8fb8"></i>Library</span>
+                </div>
+                <div class="radar-info" id="radarInfo" aria-live="polite">
+                    <p class="radar-info-empty">Click a signal blip to inspect a release. Drag the radar to orbit.</p>
+                </div>
             </div>
         </div>
     </header>
@@ -111,29 +108,51 @@
         <div class="section-head">
             <p class="eyebrow">// incoming transmissions</p>
             <h2>New Releases On The Scope</h2>
-            <p class="section-sub">Launch windows verified weekly. Grab a cartridge to inspect it.</p>
+            <p class="section-sub">Launch windows verified weekly and grouped by status. Grab a cartridge to inspect it.</p>
         </div>
 
-        <div class="shelf" id="gamesShelf">
+        <div class="filter-bar" id="releaseFilters">
+            <div class="chips" role="group" aria-label="Filter releases by status">
+                <button class="chip-btn is-active" type="button" data-release-filter="all">All</button>
+                <button class="chip-btn" type="button" data-release-filter="upcoming">Upcoming</button>
+                <button class="chip-btn" type="button" data-release-filter="released">Out now</button>
+            </div>
+            <select id="releaseGenre" class="filter-select" aria-label="Filter releases by genre">
+                <option value="all">All genres</option>
+            </select>
+        </div>
+
+        <div class="release-groups" id="gamesShelf">
             <div class="loading-placeholder">Loading releases...</div>
         </div>
     </section>
 
+    <!-- ================= Library ================= -->
     <section id="library" class="library wrap">
-        <h2>Game library</h2>
-        <p id="noResults" hidden>No games match. Try a title, genre or platform.</p>
-        <div class="library-grid" id="libraryGrid"></div>
-    </section>
+        <div class="section-head">
+            <p class="eyebrow">// the archive</p>
+            <h2>Game Library</h2>
+            <p class="section-sub">Classics grouped by genre. Filter, search, or send a game to the 3D radar.</p>
+        </div>
 
-    <section id="register" class="register wrap">
-        <form id="registerForm">
-            <h2>Create your account</h2>
-            <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" minlength="3" required>
-            <input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
-            <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" autocomplete="new-password" minlength="8" required>
-            <button class="btn btn-3d btn-primary" type="submit">Create account</button>
-            <p id="registerMsg" role="status"></p>
-        </form>
+        <div class="library-toolbar">
+            <div class="chips" id="genreChips" role="group" aria-label="Filter library by genre"></div>
+            <div class="library-selects">
+                <select id="platformFilter" class="filter-select" aria-label="Filter library by platform">
+                    <option value="all">All platforms</option>
+                </select>
+                <select id="libSort" class="filter-select" aria-label="Sort library">
+                    <option value="default">Curated order</option>
+                    <option value="year">Newest first</option>
+                    <option value="title">A → Z</option>
+                </select>
+            </div>
+        </div>
+
+        <p id="noResults" class="empty-state" hidden>No games match. Try a title, genre or platform.</p>
+        <div class="library-grid" id="libraryGrid">
+            <div class="loading-placeholder">Loading library...</div>
+        </div>
     </section>
 
     <!-- ================= News ================= -->
@@ -141,11 +160,75 @@
         <div class="section-head">
             <p class="eyebrow">// intercepted chatter</p>
             <h2>Latest From The Grid</h2>
-            <p class="section-sub">The stories that actually move release dates.</p>
+            <p class="section-sub">The stories that actually move release dates — filter by category.</p>
+        </div>
+
+        <div class="filter-bar">
+            <div class="chips" id="newsFilters" role="group" aria-label="Filter news by category"></div>
         </div>
 
         <div class="news-grid" id="newsGrid">
             <div class="loading-placeholder">Loading news...</div>
+        </div>
+    </section>
+
+    <!-- ================= Pro Tips ================= -->
+    <section id="tips" class="tips wrap">
+        <div class="section-head">
+            <p class="eyebrow">// field manual</p>
+            <h2>Pro Tips To Level Up</h2>
+            <p class="section-sub">Quick plays worth practicing, grouped by game.</p>
+        </div>
+        <div class="tips-grid" id="tipsGrid">
+            <div class="loading-placeholder">Loading pro tips...</div>
+        </div>
+    </section>
+
+    <!-- ================= Account ================= -->
+    <section id="register" class="account wrap">
+        <div class="section-head">
+            <p class="eyebrow">// operator access</p>
+            <h2>Join The Network</h2>
+            <p class="section-sub">Create an account to save your watchlist and keep your signal locked.</p>
+        </div>
+
+        <div class="auth-shell" id="authShell">
+            <div class="auth-tabs" role="tablist" aria-label="Account access">
+                <button class="auth-tab is-active" type="button" id="tabRegister" data-auth-tab="register"
+                    role="tab" aria-selected="true">Create account</button>
+                <button class="auth-tab" type="button" id="tabLogin" data-auth-tab="login" role="tab"
+                    aria-selected="false">Sign in</button>
+            </div>
+
+            <form id="registerForm" class="auth-form" data-auth-panel="register">
+                <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" minlength="3"
+                    maxlength="30" required>
+                <input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+                <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password"
+                    autocomplete="new-password" minlength="8" required>
+                <button class="btn btn-3d btn-primary" type="submit">Create account</button>
+                <p id="registerMsg" class="form-msg" role="status"></p>
+            </form>
+
+            <form id="loginForm" class="auth-form" data-auth-panel="login" hidden>
+                <input name="login" placeholder="Username or email" aria-label="Username or email"
+                    autocomplete="username" required>
+                <input name="password" type="password" placeholder="Password" aria-label="Password"
+                    autocomplete="current-password" required>
+                <button class="btn btn-3d btn-primary" type="submit">Sign in</button>
+                <p id="loginMsg" class="form-msg" role="status"></p>
+            </form>
+
+            <div id="profilePanel" class="profile-panel" hidden>
+                <div class="profile-avatar" id="profileAvatar" aria-hidden="true">G</div>
+                <h3 id="profileName">Operator</h3>
+                <p id="profileEmail" class="profile-email"></p>
+                <p id="profileMeta" class="profile-meta"></p>
+                <div class="profile-actions">
+                    <a href="/newsletter" class="btn btn-3d btn-ghost">Read Newsletter</a>
+                    <button type="button" id="logoutBtn" class="btn btn-3d btn-primary">Sign out</button>
+                </div>
+            </div>
         </div>
     </section>
 
@@ -170,18 +253,31 @@
     <!-- ================= Footer ================= -->
     <footer class="site-footer">
         <div class="wrap footer-inner">
-            <a class="logo logo--small" href="#top">
-                <svg class="logo-cube" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                    <path d="M16 2 29 9v14L16 30 3 23V9z" fill="#150f20" stroke="#4defff" stroke-width="2" />
-                    <path d="M16 2v14m0 0L3 9m13 7 13-7M16 16v14" stroke="#ff3ea5" stroke-width="1.5" />
-                </svg>
-                GRADAR
-            </a>
-            <p>Sweeping the industry weekly so you never eat a surprise delay again.</p>
+            <div class="footer-brand">
+                <a class="logo logo--small" href="#top">
+                    <svg class="logo-cube" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                        <path d="M16 2 29 9v14L16 30 3 23V9z" fill="#150f20" stroke="#4defff" stroke-width="2" />
+                        <path d="M16 2v14m0 0L3 9m13 7 13-7M16 16v14" stroke="#ff3ea5" stroke-width="1.5" />
+                    </svg>
+                    GRADAR
+                </a>
+                <p>Sweeping the industry weekly so you never eat a surprise delay again.</p>
+            </div>
             <nav class="footer-links" aria-label="Footer">
-                <a href="#releases">Releases</a>
-                <a href="#news">News</a>
-                <a href="/newsletter">Latest Issue</a>
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <a href="#releases">Releases</a>
+                    <a href="#library">Library</a>
+                    <a href="#news">News</a>
+                    <a href="#tips">Pro Tips</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Account</h4>
+                    <a href="#register">Register</a>
+                    <a href="#signup">Get Alerts</a>
+                    <a href="/newsletter">Latest Issue</a>
+                    <a href="/admin">Admin</a>
+                </div>
             </nav>
         </div>
     </footer>

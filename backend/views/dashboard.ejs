@@ -8,28 +8,48 @@
 <div class="stats-grid">
   <div class="stat-card">
     <div class="stat-number"><%= stats.games %></div>
-    <div class="stat-label">Games Tracked</div>
+    <div class="stat-label">Releases Tracked</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.upcoming %></div>
+    <div class="stat-label">Upcoming Launches</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.library %></div>
+    <div class="stat-label">Library Games</div>
   </div>
   <div class="stat-card">
     <div class="stat-number"><%= stats.news %></div>
     <div class="stat-label">News Articles</div>
   </div>
   <div class="stat-card">
-    <div class="stat-number"><%= stats.subscribers %></div>
-    <div class="stat-label">Active Subscribers</div>
+    <div class="stat-number"><%= stats.tips %></div>
+    <div class="stat-label">Pro Tips</div>
   </div>
   <div class="stat-card">
     <div class="stat-number"><%= stats.newsletters %></div>
     <div class="stat-label">Newsletters</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.subscribers %></div>
+    <div class="stat-label">Active Subscribers</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-number"><%= stats.users %></div>
+    <div class="stat-label">Registered Users</div>
   </div>
 </div>
 
 <div class="quick-actions">
   <h2>Quick Actions</h2>
   <div class="action-grid">
-    <a href="/admin/games/new" class="action-card">Add New Game</a>
+    <a href="/admin/games/new" class="action-card">Add Release</a>
+    <a href="/admin/library/new" class="action-card">Add Library Game</a>
     <a href="/admin/news/new" class="action-card">Write News Article</a>
+    <a href="/admin/newsletters" class="action-card">Build Newsletter</a>
+    <a href="/admin/tips" class="action-card">Manage Pro Tips</a>
     <a href="/admin/ticker" class="action-card">Manage Ticker</a>
+    <a href="/admin/users" class="action-card">View Users</a>
     <a href="/admin/password" class="action-card">Change Password</a>
   </div>
 </div>

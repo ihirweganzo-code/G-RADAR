@@ -1,0 +1,49 @@
+<%- include('../partials/header', { active: 'library' }) %>
+
+<div class="page-header">
+  <h1><%= game ? 'Edit Library Game' : 'Add Library Game' %></h1>
+  <a href="/admin/library" class="btn btn-sm">Back to Library</a>
+</div>
+
+<form method="POST" action="<%= game ? '/admin/library/' + game.id : '/admin/library' %>" class="form-card">
+  <label>
+    <span>Title *</span>
+    <input type="text" name="title" value="<%= game ? game.title : '' %>" required>
+  </label>
+
+  <label>
+    <span>Description</span>
+    <textarea name="description" rows="3"><%= game ? game.description : '' %></textarea>
+  </label>
+
+  <div class="form-row">
+    <label>
+      <span>Genre</span>
+      <input type="text" name="genre" value="<%= game ? game.genre : '' %>" placeholder="e.g. Action RPG">
+    </label>
+    <label>
+      <span>Year</span>
+      <input type="number" name="year" min="1970" max="2100" value="<%= game && game.year ? game.year : '' %>" placeholder="e.g. 2024">
+    </label>
+  </div>
+
+  <div class="form-row">
+    <label>
+      <span>Platforms (comma separated)</span>
+      <input type="text" name="platforms" value="<%= game ? game.platforms : '' %>" placeholder="e.g. PC, PS5, Xbox">
+    </label>
+    <label>
+      <span>Sort Order</span>
+      <input type="number" name="sort_order" value="<%= game && game.sort_order !== undefined ? game.sort_order : 0 %>">
+    </label>
+  </div>
+
+  <label>
+    <span>Cover Image URL (optional)</span>
+    <input type="text" name="image_url" value="<%= game && game.image_url ? game.image_url : '' %>" placeholder="images/elden-ring.jpg">
+  </label>
+
+  <button type="submit" class="btn btn-primary"><%= game ? 'Update Game' : 'Create Game' %></button>
+</form>
+
+<%- include('../partials/footer') %>

@@ -1,6 +1,7 @@
-const { insert, getAll, writeDB, readDB } = require('./database');
+const { insert, readDB } = require('./database');
 const bcrypt = require('bcryptjs');
 const config = require('../config');
+const { buildLibraryRecords } = require('./library-data');
 
 function seed() {
   console.log('Seeding database...');
@@ -37,6 +38,12 @@ function seed() {
     ];
     articles.forEach(a => insert('news', a));
     console.log(`${articles.length} news articles seeded.`);
+  }
+
+  if (!db.library_games || db.library_games.length === 0) {
+    const library = buildLibraryRecords();
+    library.forEach(game => insert('library_games', game));
+    console.log(`${library.length} library games seeded.`);
   }
 
   if (db.ticker_items.length === 0) {

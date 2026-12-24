@@ -4,27 +4,79 @@
   <h1>Newsletters</h1>
 </div>
 
+<div class="form-card" style="margin-bottom:2rem">
+  <h2 style="font-size:1rem;margin:0 0 14px;">Create New Issue</h2>
+  <form method="POST" action="/admin/newsletters">
+    <div class="form-row">
+      <label>
+        <span>Title</span>
+        <input type="text" name="title" value="LEVEL UP WEEKLY" placeholder="LEVEL UP WEEKLY">
+      </label>
+      <label>
+        <span>Issue Number (auto if empty)</span>
+        <input type="number" name="issue_number" min="1" placeholder="e.g. 35">
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        <span>Week Label</span>
+        <input type="text" name="week" placeholder="e.g. WEEK OF AUG 24–28, 2026">
+      </label>
+      <label>
+        <span>Read Time</span>
+        <input type="text" name="read_time" value="6 min">
+      </label>
+    </div>
+    <label>
+      <span>Deck / Intro</span>
+      <textarea name="deck" rows="2">Your weekly loadout: the drops worth knowing, the games worth starting, and the plays worth practicing.</textarea>
+    </label>
+    <button type="submit" class="btn btn-primary btn-sm">Create Issue</button>
+  </form>
+</div>
+
+<% if (!newsletters.length) { %>
+  <p style="color:var(--text-muted);">No newsletter issues yet. Create your first issue above.</p>
+<% } else { %>
 <div class="table-wrap">
   <table>
     <thead>
       <tr>
         <th>Issue</th>
         <th>Title</th>
+        <th>Content</th>
         <th>Read Time</th>
-        <th>Published</th>
+        <th>Created</th>
+        <th>Actions</th>
       </tr>
     </thead>
     <tbody>
       <% newsletters.forEach(n => { %>
         <tr>
           <td><strong>#<%= n.issue_number %></strong></td>
-          <td><%= n.title %></td>
+          <td>
+            <%= n.title %>
+            <% if (n.week) { %><div class="mono" style="color:var(--text-muted);font-size:0.72rem;"><%= n.week %></div><% } %>
+          </td>
+          <td>
+            <span class="badge"><%= n.counts.news %> news</span>
+            <span class="badge"><%= n.counts.games %> games</span>
+            <span class="badge"><%= n.counts.tips %> tips</span>
+            <span class="badge"><%= n.counts.updates %> logs</span>
+          </td>
           <td><%= n.read_time %></td>
-          <td><%= n.published_at || n.created_at || '—' %></td>
+          <td><%= n.created_at ? new Date(n.created_at).toLocaleDateString() : '—' %></td>
+          <td class="actions">
+            <a href="/admin/newsletters/<%= n.id %>" class="btn btn-sm btn-primary">Edit Content</a>
+            <form method="POST" action="/admin/newsletters/<%= n.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this newsletter and all its content?')">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
         </tr>
       <% }) %>
     </tbody>
   </table>
 </div>
+<% } %>
 
 <%- include('../partials/footer') %>

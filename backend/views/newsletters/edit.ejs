@@ -1,0 +1,192 @@
+<%- include('../partials/header', { active: 'newsletters' }) %>
+
+<div class="page-header">
+  <h1>Issue #<%= newsletter.issue_number %></h1>
+  <div class="actions">
+    <a href="/newsletter" target="_blank" class="btn btn-sm">Preview Latest</a>
+    <a href="/admin/newsletters" class="btn btn-sm">Back to Issues</a>
+  </div>
+</div>
+
+<div class="form-card" style="margin-bottom:2rem">
+  <h2 style="font-size:1rem;margin:0 0 14px;">Issue Details</h2>
+  <form method="POST" action="/admin/newsletters/<%= newsletter.id %>">
+    <div class="form-row">
+      <label>
+        <span>Issue Number</span>
+        <input type="number" name="issue_number" value="<%= newsletter.issue_number %>" min="1">
+      </label>
+      <label>
+        <span>Title</span>
+        <input type="text" name="title" value="<%= newsletter.title %>">
+      </label>
+    </div>
+    <div class="form-row">
+      <label>
+        <span>Week Label</span>
+        <input type="text" name="week" value="<%= newsletter.week || '' %>" placeholder="e.g. WEEK OF AUG 24–28, 2026">
+      </label>
+      <label>
+        <span>Read Time</span>
+        <input type="text" name="read_time" value="<%= newsletter.read_time || '6 min' %>">
+      </label>
+    </div>
+    <label>
+      <span>Deck / Intro</span>
+      <textarea name="deck" rows="2"><%= newsletter.deck || '' %></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary btn-sm">Save Details</button>
+  </form>
+</div>
+
+<!-- NEWS -->
+<div class="form-card" style="margin-bottom:1.5rem">
+  <h2 style="font-size:1rem;margin:0 0 14px;">Headlines (<%= news.length %>)</h2>
+  <% if (news.length) { %>
+    <div class="table-wrap" style="margin-bottom:1.2rem">
+      <table>
+        <thead><tr><th>Title</th><th>Category</th><th>Feature</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% news.forEach(item => { %>
+            <tr>
+              <td><strong><%= item.title %></strong><div style="color:var(--text-muted);font-size:0.8rem;"><%= item.description %></div></td>
+              <td><span class="badge"><%= item.category %></span></td>
+              <td><%= item.is_feature ? 'Yes' : 'No' %></td>
+              <td class="actions">
+                <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/news/<%= item.id %>/delete" style="display:inline">
+                  <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+  <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/news" style="border-top:1px solid var(--border);padding-top:1rem">
+    <div class="form-row">
+      <label><span>Title *</span><input type="text" name="title" required></label>
+      <label><span>Category</span><input type="text" name="category" placeholder="Release / Rumor / Hardware"></label>
+    </div>
+    <label><span>Description</span><textarea name="description" rows="2"></textarea></label>
+    <div class="form-row">
+      <label><span>Source</span><input type="text" name="source" placeholder="e.g. Rockstar Games"></label>
+      <label><span>Feature Headline</span>
+        <select name="is_feature"><option value="0">No</option><option value="1">Yes</option></select>
+      </label>
+    </div>
+    <button type="submit" class="btn btn-primary btn-sm">Add Headline</button>
+  </form>
+</div>
+
+<!-- GAMES -->
+<div class="form-card" style="margin-bottom:1.5rem">
+  <h2 style="font-size:1rem;margin:0 0 14px;">Games To Try (<%= games.length %>)</h2>
+  <% if (games.length) { %>
+    <div class="table-wrap" style="margin-bottom:1.2rem">
+      <table>
+        <thead><tr><th>Title</th><th>Studio</th><th>Genre</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% games.forEach(item => { %>
+            <tr>
+              <td><strong><%= item.title %></strong><div style="color:var(--text-muted);font-size:0.8rem;"><%= item.description %></div></td>
+              <td><%= item.studio %></td>
+              <td><span class="badge"><%= item.genre %></span></td>
+              <td class="actions">
+                <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/games/<%= item.id %>/delete" style="display:inline">
+                  <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+  <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/games" style="border-top:1px solid var(--border);padding-top:1rem">
+    <div class="form-row">
+      <label><span>Title *</span><input type="text" name="title" required></label>
+      <label><span>Studio</span><input type="text" name="studio"></label>
+    </div>
+    <div class="form-row">
+      <label><span>Genre</span><input type="text" name="genre"></label>
+      <label><span>Art Colors (hex,hex)</span><input type="text" name="art_colors" placeholder="#3a2233,#0d1512"></label>
+    </div>
+    <label><span>Description</span><textarea name="description" rows="2"></textarea></label>
+    <button type="submit" class="btn btn-primary btn-sm">Add Game</button>
+  </form>
+</div>
+
+<!-- TIPS -->
+<div class="form-card" style="margin-bottom:1.5rem">
+  <h2 style="font-size:1rem;margin:0 0 14px;">Pro Tips (<%= tips.length %>)</h2>
+  <% if (tips.length) { %>
+    <div class="table-wrap" style="margin-bottom:1.2rem">
+      <table>
+        <thead><tr><th>Game</th><th>Tip</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% tips.forEach(item => { %>
+            <tr>
+              <td><span class="badge"><%= item.game_name %></span></td>
+              <td><strong><%= item.title %></strong><div style="color:var(--text-muted);font-size:0.8rem;"><%= item.description %></div></td>
+              <td class="actions">
+                <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/tips/<%= item.id %>/delete" style="display:inline">
+                  <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+  <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/tips" style="border-top:1px solid var(--border);padding-top:1rem">
+    <div class="form-row">
+      <label><span>Game Name</span><input type="text" name="game_name" placeholder="e.g. Valorant"></label>
+      <label><span>Tip Title *</span><input type="text" name="title" required></label>
+    </div>
+    <label><span>Description</span><textarea name="description" rows="2"></textarea></label>
+    <button type="submit" class="btn btn-primary btn-sm">Add Tip</button>
+  </form>
+</div>
+
+<!-- UPDATES -->
+<div class="form-card">
+  <h2 style="font-size:1rem;margin:0 0 14px;">Patch Logs (<%= updates.length %>)</h2>
+  <% if (updates.length) { %>
+    <div class="table-wrap" style="margin-bottom:1.2rem">
+      <table>
+        <thead><tr><th>Title</th><th>Status</th><th>Lines</th><th>Actions</th></tr></thead>
+        <tbody>
+          <% updates.forEach(item => { %>
+            <tr>
+              <td><strong><%= item.title %></strong></td>
+              <td><span class="badge"><%= item.status %></span></td>
+              <td style="white-space:pre-wrap;font-family:var(--mono);font-size:0.78rem;"><%= item.lines %></td>
+              <td class="actions">
+                <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/updates/<%= item.id %>/delete" style="display:inline">
+                  <button type="submit" class="btn btn-sm btn-danger">Remove</button>
+                </form>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+  <form method="POST" action="/admin/newsletters/<%= newsletter.id %>/items/updates" style="border-top:1px solid var(--border);padding-top:1rem">
+    <div class="form-row">
+      <label><span>Title *</span><input type="text" name="title" required></label>
+      <label><span>Status</span>
+        <select name="status"><option value="live">Live</option><option value="rumored">Rumored</option></select>
+      </label>
+    </div>
+    <label>
+      <span>Lines (prefix + added, - removed, ~ note)</span>
+      <textarea name="lines" rows="3" class="mono" placeholder="+ Added new mode&#10;~ Balance changes"></textarea>
+    </label>
+    <button type="submit" class="btn btn-primary btn-sm">Add Patch Log</button>
+  </form>
+</div>
+
+<%- include('../partials/footer') %>

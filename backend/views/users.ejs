@@ -1,0 +1,44 @@
+<%- include('partials/header', { active: 'users' }) %>
+
+<div class="page-header">
+  <h1>Users</h1>
+  <span class="badge"><%= users.filter(u => u.is_active).length %> active / <%= users.length %> total</span>
+</div>
+
+<% if (!users.length) { %>
+  <p style="color:var(--text-muted);">No registered users yet.</p>
+<% } else { %>
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Status</th>
+        <th>Joined</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% users.forEach(u => { %>
+        <tr>
+          <td><strong><%= u.username %></strong></td>
+          <td><%= u.email %></td>
+          <td><span class="badge badge-<%= u.is_active ? 'active' : 'inactive' %>"><%= u.is_active ? 'Active' : 'Disabled' %></span></td>
+          <td><%= u.created_at ? new Date(u.created_at).toLocaleDateString() : '—' %></td>
+          <td class="actions">
+            <form method="POST" action="/admin/users/<%= u.id %>/toggle" style="display:inline">
+              <button type="submit" class="btn btn-sm"><%= u.is_active ? 'Disable' : 'Enable' %></button>
+            </form>
+            <form method="POST" action="/admin/users/<%= u.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this user account?')">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,47 @@
+<%- include('../partials/header', { active: 'library' }) %>
+
+<div class="page-header">
+  <h1>Game Library</h1>
+  <a href="/admin/library/new" class="btn btn-primary btn-sm">+ Add Library Game</a>
+</div>
+
+<p style="color:var(--text-muted);font-size:0.85rem;margin:-12px 0 20px;">
+  Catalogue games shown in the site library, grouped by genre and platform. <%= games.length %> total.
+</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>Title</th>
+        <th>Genre</th>
+        <th>Year</th>
+        <th>Platforms</th>
+        <th>Order</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% games.forEach(g => { %>
+        <tr>
+          <td>
+            <strong><%= g.title %></strong>
+            <% if (g.slug) { %><div class="mono" style="color:var(--text-muted);font-size:0.72rem;">/<%= g.slug %></div><% } %>
+          </td>
+          <td><span class="badge"><%= g.genre %></span></td>
+          <td><%= g.year || '—' %></td>
+          <td><%= g.platforms %></td>
+          <td><%= g.sort_order ?? 0 %></td>
+          <td class="actions">
+            <a href="/admin/library/<%= g.id %>/edit" class="btn btn-sm">Edit</a>
+            <form method="POST" action="/admin/library/<%= g.id %>/delete" style="display:inline" onsubmit="return confirm('Delete this library game?')">
+              <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+
+<%- include('../partials/footer') %>
