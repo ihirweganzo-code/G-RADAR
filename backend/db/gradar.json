@@ -5,6 +5,12 @@
       "created_at": "2026-08-25T12:19:58.171Z",
       "username": "admin",
       "password": "$2a$10$hIvP6iBfqjIWCc0rPJifF.RFksIB5d5lPe9Lxp.AHuR5oZ/zffxgO"
+    },
+    {
+      "id": "f41d7993-912c-4a5a-85d5-baaf8edc5412",
+      "created_at": "2026-12-24T15:17:45.567Z",
+      "username": "ihirwe ganzo",
+      "password": "$2a$10$mzsP1Kwudb/L1oRGiy5vlu1HxWwV2lRk.nE/eeoDxlXFnxbRHxxuW"
     }
   ],
   "games": [
