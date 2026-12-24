@@ -16,7 +16,9 @@
         href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Space+Grotesk:wght@400;500;700&family=Share+Tech+Mono&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="library.css">
     <script src="script.js" defer></script>
+    <script src="library.js" defer></script>
 </head>
 
 <body id="top">
@@ -32,12 +34,15 @@
                 </svg>
                 GRADAR
             </a>
+            <input class="nav-search" id="gameSearch" type="search" placeholder="Search games" aria-label="Search games">
             <button class="hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
                 <span></span><span></span><span></span>
             </button>
             <nav class="main-nav" id="mainNav" aria-label="Primary">
                 <a href="#releases">Releases</a>
+                <a href="#library">Games</a>
                 <a href="#news">News</a>
+                <a href="#register">Register</a>
                 <a href="/newsletter">Newsletter</a>
                 <a class="nav-cta" href="#signup">Get Alerts</a>
             </nav>
@@ -112,6 +117,23 @@
         <div class="shelf" id="gamesShelf">
             <div class="loading-placeholder">Loading releases...</div>
         </div>
+    </section>
+
+    <section id="library" class="library wrap">
+        <h2>Game library</h2>
+        <p id="noResults" hidden>No games match. Try a title, genre or platform.</p>
+        <div class="library-grid" id="libraryGrid"></div>
+    </section>
+
+    <section id="register" class="register wrap">
+        <form id="registerForm">
+            <h2>Create your account</h2>
+            <input name="username" placeholder="Username" aria-label="Username" autocomplete="username" minlength="3" required>
+            <input name="email" type="email" placeholder="Email" aria-label="Email" autocomplete="email" required>
+            <input name="password" type="password" placeholder="Password (8+ characters)" aria-label="Password" autocomplete="new-password" minlength="8" required>
+            <button class="btn btn-3d btn-primary" type="submit">Create account</button>
+            <p id="registerMsg" role="status"></p>
+        </form>
     </section>
 
     <!-- ================= News ================= -->

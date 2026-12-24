@@ -6,7 +6,7 @@ const rateLimit = require('express-rate-limit');
 const path = require('path');
 const os = require('os');
 const config = require('./backend/config');
-require('./backend/db/database');
+const { findOne, insert, update } = require('./backend/db/database');
 
 const apiRoutes = require('./backend/routes/api');
 const adminRoutes = require('./backend/routes/admin');
