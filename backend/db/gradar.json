@@ -149,12 +149,6 @@
       "created_at": "2026-08-25T12:44:01.047Z",
       "email": "test@example.com",
       "is_active": true
-    },
-    {
-      "id": "9b222510-e2db-49de-83e0-71da221b05a9",
-      "created_at": "2026-08-25T13:09:15.430Z",
-      "email": "mugishacelemi@gmail.com",
-      "is_active": true
     }
   ],
   "newsletters": [
