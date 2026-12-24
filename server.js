@@ -157,6 +157,8 @@ app.use('/user', userRoutes);
 app.get('/newsletter', (req, res) => {
   res.sendFile(path.join(__dirname, 'GRADAR.HTML'));
 });
+console.log(`  User panel:      http://localhost:${config.port}/user`);
+console.log(`  Newsletter:      http://localhost:${config.port}/newsletter`); 
 
 // Legacy form endpoints
 app.post('/subscribe', subscribeLimiter, subscribeHandler);
